@@ -74,7 +74,7 @@ export const EVENTOS_PARROQUIALES = [
       'Interpretación solemne del himno «Hanaqpachap Kusikuynin» y polifonías cusqueñas del siglo XVII a la luz de las velas.',
     descripcion:
       'Un acontecimiento cultural y espiritual de alto valor patrimonial. Coros invitados y músicos tradicionales darán vida a las composiciones litúrgicas en quechua y latín compuestas en el virreinato del Perú, en la misma nave colonial donde resonaron hace cuatro siglos.',
-    imagen: '/imagenes/imagenes arqui/20220526115812_IMG_7179.JPG',
+    imagen: '/imagenes/imagenes arqui/20220526120009_IMG_7185.JPG',
     destacado: true,
     organizador: 'Comisión Diocesana de Arte Sacro y Cultura',
     etiqueta: 'Cultura y Patrimonio',
@@ -106,7 +106,7 @@ export const EVENTOS_PARROQUIALES = [
       'Jornada voluntaria de preservación, embellecimiento del atrio adoquinado y cuidado de las áreas verdes históricas.',
     descripcion:
       'Custodiar la Casa de Dios es tarea de todos. Convocamos a hermandades, mayordomías y vecinos devotos a participar con alegría y espíritu fraterno en las labores de limpieza general, encerado de bancas y embellecimiento de la fachada.',
-    imagen: '/imagenes/imagenes historia/WhatsApp Image 2025-09-05 at 12.09.18 PM (3).jpeg',
+    imagen: '/imagenes/imagenes historia/6.jpeg',
     destacado: false,
     organizador: 'Comité de Mantenimiento Parroquial',
     etiqueta: 'Participación Ciudadana',

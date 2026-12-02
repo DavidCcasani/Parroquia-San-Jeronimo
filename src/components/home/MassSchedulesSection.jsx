@@ -34,6 +34,15 @@ function MassSchedulesSection() {
                   Templo
                 </span>
               </li>
+              <li className="flex flex-col items-center text-center pt-4 border-t border-[#c5a059]/25">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#5e1224] mb-0.5">
+                  Jueves
+                </span>
+                <span className="text-2xl font-light text-slate-900">06:30 PM</span>
+                <span className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#5e1224]">
+                  Hora Santa • Templo
+                </span>
+              </li>
             </ul>
           </div>
         </div>

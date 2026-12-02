@@ -46,7 +46,7 @@ function Footer({ onNavigate }) {
               </a>
 
               <p className="mt-5 text-xs sm:text-[13px] text-[#f5efe6]/75 font-serif leading-relaxed max-w-md">
-                Monumento histórico virreinal de los siglos XVI–XVII en el corazón del valle del Chumbao. Casa de fe, comunión sacramental y memoria viva del pueblo andino.
+                Monumento histórico colonial del siglo XVI en el corazón del valle del Chumbao. Casa de fe, comunión sacramental y memoria viva del pueblo jeronimiano.
               </p>
             </div>
 

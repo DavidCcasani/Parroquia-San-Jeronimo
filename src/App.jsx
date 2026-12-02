@@ -34,6 +34,7 @@ const PAGE_COMPONENTS = {
   '/servicios': ServiciosPage,
   '/galeria': GaleriaPage,
   '/festividades': FestividadesPage,
+  '/comunidad': GruposParroquialesPage,
   '/grupos-parroquiales': GruposParroquialesPage,
 }
 
@@ -196,6 +197,8 @@ function App() {
           activeChapter={routeInfo.activeChapter}
           activeTab={routeInfo.activeTab}
           activePublicacion={routeInfo.activePublicacion}
+          activeServicio={routeInfo.activeServicio}
+          activeComunidad={routeInfo.activeComunidad}
         />
       ) : (
         <HomePage onNavigate={navigate} />

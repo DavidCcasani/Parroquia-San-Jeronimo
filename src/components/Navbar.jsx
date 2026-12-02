@@ -4,6 +4,8 @@ import {
   HISTORIA_SUBROUTES,
   TRAMITES_SUBROUTES,
   PUBLICACIONES_SUBROUTES,
+  SERVICIOS_SUBROUTES,
+  COMUNIDAD_SUBROUTES,
 } from '../constants/routes'
 
 function Navbar({
@@ -16,9 +18,13 @@ function Navbar({
   const [historiaOpen, setHistoriaOpen] = useState(false)
   const [tramitesOpen, setTramitesOpen] = useState(false)
   const [publicacionesOpen, setPublicacionesOpen] = useState(false)
+  const [serviciosOpen, setServiciosOpen] = useState(false)
+  const [comunidadOpen, setComunidadOpen] = useState(false)
   const historiaDropdownRef = useRef(null)
   const tramitesDropdownRef = useRef(null)
   const publicacionesDropdownRef = useRef(null)
+  const serviciosDropdownRef = useRef(null)
+  const comunidadDropdownRef = useRef(null)
 
   const lowerPath = (currentPath || '/').toLowerCase()
 
@@ -42,6 +48,18 @@ function Navbar({
         !publicacionesDropdownRef.current.contains(e.target)
       ) {
         setPublicacionesOpen(false)
+      }
+      if (
+        serviciosDropdownRef.current &&
+        !serviciosDropdownRef.current.contains(e.target)
+      ) {
+        setServiciosOpen(false)
+      }
+      if (
+        comunidadDropdownRef.current &&
+        !comunidadDropdownRef.current.contains(e.target)
+      ) {
+        setComunidadOpen(false)
       }
     }
     document.addEventListener('mousedown', handleClickOutside)
@@ -90,6 +108,8 @@ function Navbar({
                       e.stopPropagation()
                       setTramitesOpen(false)
                       setPublicacionesOpen(false)
+                      setServiciosOpen(false)
+                      setComunidadOpen(false)
                       setHistoriaOpen((prev) => !prev)
                     }}
                     className={`transition-colors pb-1 whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer font-semibold uppercase tracking-wider ${
@@ -161,6 +181,8 @@ function Navbar({
                       e.stopPropagation()
                       setHistoriaOpen(false)
                       setPublicacionesOpen(false)
+                      setServiciosOpen(false)
+                      setComunidadOpen(false)
                       setTramitesOpen((prev) => !prev)
                     }}
                     className={`transition-colors pb-1 whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer font-semibold uppercase tracking-wider ${
@@ -232,6 +254,8 @@ function Navbar({
                       e.stopPropagation()
                       setHistoriaOpen(false)
                       setTramitesOpen(false)
+                      setServiciosOpen(false)
+                      setComunidadOpen(false)
                       setPublicacionesOpen((prev) => !prev)
                     }}
                     className={`transition-colors pb-1 whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer font-semibold uppercase tracking-wider ${
@@ -280,6 +304,152 @@ function Navbar({
                           >
                             <span className="whitespace-nowrap">
                               {pub.label}
+                            </span>
+                          </a>
+                        )
+                      })}
+                    </div>
+                  )}
+                </li>
+              )
+            }
+
+            if (route.path === '/servicios') {
+              return (
+                <li
+                  key={route.path}
+                  ref={serviciosDropdownRef}
+                  className="relative"
+                >
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setHistoriaOpen(false)
+                      setTramitesOpen(false)
+                      setPublicacionesOpen(false)
+                      setComunidadOpen(false)
+                      setServiciosOpen((prev) => !prev)
+                    }}
+                    className={`transition-colors pb-1 whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer font-semibold uppercase tracking-wider ${
+                      isActiveRoute
+                        ? 'text-[#5e1224] border-b-2 border-[#c5a059]'
+                        : navIsWhite
+                        ? 'hover:text-[#5e1224]'
+                        : 'hover:text-white'
+                    }`}
+                  >
+                    <span>{route.label}</span>
+                    <svg
+                      className={`w-3 h-3 transition-transform duration-200 ${
+                        serviciosOpen ? 'rotate-180' : ''
+                      }`}
+                      viewBox="0 0 12 8"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    >
+                      <path d="M1 1.5 6 6.5l5-5" />
+                    </svg>
+                  </button>
+
+                  {/* Menú Desplegable con las sub-rutas de Servicios */}
+                  {serviciosOpen && (
+                    <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-60 bg-white rounded-xl shadow-2xl border-2 border-[#c5a059] py-2 z-50 text-slate-800 animate-in fade-in zoom-in-95 duration-150">
+                      {SERVICIOS_SUBROUTES.map((srv) => {
+                        const isSubActive =
+                          lowerPath === srv.path.toLowerCase()
+                        return (
+                          <a
+                            key={srv.id}
+                            href={srv.path}
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              setServiciosOpen(false)
+                              onNavigate(e, srv.path)
+                            }}
+                            className={`w-full text-left px-5 py-2.5 transition-colors block text-xs font-semibold uppercase tracking-wider cursor-pointer ${
+                              isSubActive
+                                ? 'bg-[#5e1224] text-[#c5a059]'
+                                : 'hover:bg-[#5e1224]/10 hover:text-[#5e1224]'
+                            }`}
+                          >
+                            <span className="whitespace-nowrap">
+                              {srv.label}
+                            </span>
+                          </a>
+                        )
+                      })}
+                    </div>
+                  )}
+                </li>
+              )
+            }
+
+            if (route.path === '/comunidad') {
+              return (
+                <li
+                  key={route.path}
+                  ref={comunidadDropdownRef}
+                  className="relative"
+                >
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setHistoriaOpen(false)
+                      setTramitesOpen(false)
+                      setPublicacionesOpen(false)
+                      setServiciosOpen(false)
+                      setComunidadOpen((prev) => !prev)
+                    }}
+                    className={`transition-colors pb-1 whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer font-semibold uppercase tracking-wider ${
+                      isActiveRoute
+                        ? 'text-[#5e1224] border-b-2 border-[#c5a059]'
+                        : navIsWhite
+                        ? 'hover:text-[#5e1224]'
+                        : 'hover:text-white'
+                    }`}
+                  >
+                    <span>{route.label}</span>
+                    <svg
+                      className={`w-3 h-3 transition-transform duration-200 ${
+                        comunidadOpen ? 'rotate-180' : ''
+                      }`}
+                      viewBox="0 0 12 8"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    >
+                      <path d="M1 1.5 6 6.5l5-5" />
+                    </svg>
+                  </button>
+
+                  {/* Menú Desplegable con las sub-rutas de Comunidad */}
+                  {comunidadOpen && (
+                    <div className="absolute right-0 top-full mt-2 w-60 bg-white rounded-xl shadow-2xl border-2 border-[#c5a059] py-2 z-50 text-slate-800 animate-in fade-in zoom-in-95 duration-150">
+                      {COMUNIDAD_SUBROUTES.map((item) => {
+                        const isSubActive =
+                          lowerPath === item.path.toLowerCase()
+                        return (
+                          <a
+                            key={item.id}
+                            href={item.path}
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              setComunidadOpen(false)
+                              onNavigate(e, item.path)
+                            }}
+                            className={`w-full text-left px-5 py-2.5 transition-colors block text-xs font-semibold uppercase tracking-wider cursor-pointer ${
+                              isSubActive
+                                ? 'bg-[#5e1224] text-[#c5a059]'
+                                : 'hover:bg-[#5e1224]/10 hover:text-[#5e1224]'
+                            }`}
+                          >
+                            <span className="whitespace-nowrap">
+                              {item.label}
                             </span>
                           </a>
                         )

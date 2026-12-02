@@ -21,7 +21,7 @@ function IntroCurtain({ isCurtainUp, durationMs = 1500 }) {
           style={{ fontFamily: "'Roboto Slab', serif" }}
           className="mt-5 max-w-3xl text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-wider text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]"
         >
-          &ldquo;Siglos de historia, fe y tradicion en nuestro pueblo.&rdquo;
+          &ldquo;Siglos de historia, fe y tradición en nuestro pueblo.&rdquo;
         </p>
       </div>
     </div>

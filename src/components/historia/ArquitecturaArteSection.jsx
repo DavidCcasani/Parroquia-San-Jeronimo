@@ -9,7 +9,7 @@ function ArquitecturaArteSection({ onSelectImage }) {
           onClick={() =>
             onSelectImage({
               src: img.src,
-              title: 'Arquitectura y Arte',
+              title: 'Arquitectura y Arte Sacro',
               category: 'Patrimonio Parroquial',
               caption: img.caption,
             })

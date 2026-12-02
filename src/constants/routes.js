@@ -5,7 +5,7 @@ export const NAV_ROUTES = [
   { path: '/servicios', label: 'Servicios' },
   { path: '/galeria', label: 'Galería' },
   { path: '/festividades', label: 'Festividades' },
-  { path: '/grupos-parroquiales', label: 'Comunidad' },
+  { path: '/comunidad', label: 'Comunidad' },
 ]
 
 export const TRAMITES_SUBROUTES = [
@@ -14,14 +14,24 @@ export const TRAMITES_SUBROUTES = [
 ]
 
 export const HISTORIA_SUBROUTES = [
-  { id: 'creacion', path: '/historia/creacion', label: 'Creación e Historia' },
-  { id: 'arquitectura', path: '/historia/arquitectura', label: 'Arquitectura y Arte' },
-  { id: 'parrocos', path: '/historia/parrocos', label: 'Párrocos Históricos' },
+  { id: 'creacion', path: '/historia/creacion', label: 'Historia del Templo' },
+  { id: 'arquitectura', path: '/historia/arquitectura', label: 'Arquitectura y Arte Sacro' },
+  { id: 'parrocos', path: '/historia/parrocos', label: 'Párrocos' },
 ]
 
 export const PUBLICACIONES_SUBROUTES = [
   { id: 'eventos', path: '/publicaciones/eventos', label: 'Eventos' },
   { id: 'audiovisuales', path: '/publicaciones/audiovisuales', label: 'Audiovisuales' },
+]
+
+export const SERVICIOS_SUBROUTES = [
+  { id: 'comedor', path: '/servicios/comedor', label: 'Comedor Parroquial' },
+  { id: 'preparacion', path: '/servicios/preparacion', label: 'Preparación' },
+]
+
+export const COMUNIDAD_SUBROUTES = [
+  { id: 'directorio', path: '/comunidad/directorio', label: 'Directorio' },
+  { id: 'grupos', path: '/comunidad/grupos', label: 'Grupos Parroquiales' },
 ]
 
 export function normalizePath(p) {
@@ -52,6 +62,24 @@ export function normalizePath(p) {
     return '/publicaciones/audiovisuales'
   }
 
+  if (lower === '/servicios' || lower === '/servicios/comedor') {
+    return '/servicios/comedor'
+  }
+  if (lower === '/servicios/preparacion' || lower === '/preparacion') {
+    return '/servicios/preparacion'
+  }
+
+  if (
+    lower === '/comunidad' ||
+    lower === '/comunidad/directorio' ||
+    lower === '/directorio'
+  ) {
+    return '/comunidad/directorio'
+  }
+  if (lower === '/comunidad/grupos' || lower === '/grupos-parroquiales') {
+    return '/comunidad/grupos'
+  }
+
   return lower
 }
 
@@ -79,6 +107,18 @@ export function resolveRouteInfo(path) {
     const sub = lower.split('/')[2] || 'eventos'
     const activePublicacion = sub === 'audiovisuales' ? 'audiovisuales' : 'eventos'
     return { baseRoute: '/publicaciones', activePublicacion }
+  }
+
+  if (lower.startsWith('/servicios')) {
+    const sub = lower.split('/')[2] || 'comedor'
+    const activeServicio = sub === 'preparacion' ? 'preparacion' : 'comedor'
+    return { baseRoute: '/servicios', activeServicio }
+  }
+
+  if (lower.startsWith('/comunidad')) {
+    const sub = lower.split('/')[2] || 'directorio'
+    const activeComunidad = sub === 'grupos' ? 'grupos' : 'directorio'
+    return { baseRoute: '/comunidad', activeComunidad }
   }
 
   return { baseRoute: lower }

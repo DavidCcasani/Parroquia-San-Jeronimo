@@ -26,6 +26,59 @@ function HeroCarousel({ images, currentIndex }) {
 
       {/* Capa negra transparente encima de las imágenes principales */}
       <div className="absolute inset-0 z-20 bg-black/25 pointer-events-none" />
+
+      {/* Cuadro grande del Párroco con el marco antiguo tallado en la parte izquierda encima del carrusel */}
+      <div className="absolute left-4 sm:left-10 lg:left-14 bottom-6 sm:top-1/2 sm:-translate-y-1/2 sm:bottom-auto z-30 w-64 sm:w-80 md:w-96 flex flex-col items-center">
+        {/* Contenedor con la proporción exacta del marco (785x1024) */}
+        <div className="relative w-full aspect-[785/1024] drop-shadow-[0_25px_45px_rgba(0,0,0,0.85)]">
+          {/* Fotografía vertical encajada exactamente dentro de la ventana interior del marco */}
+          <div
+            style={{
+              top: '12.2%',
+              bottom: '11.8%',
+              left: '15.2%',
+              right: '14.5%',
+            }}
+            className="absolute overflow-hidden bg-stone-900"
+          >
+            <img
+              src="/imagenes/parrocos/parroco-actual-portada.jpg"
+              alt="P. Moisés Rojas Alcarraz"
+              className="w-full h-full object-cover object-top block"
+            />
+            {/* Sombra interior realista que proyecta el marco sobre el lienzo */}
+            <div
+              style={{
+                boxShadow: 'inset 0 0 28px rgba(0,0,0,0.65)',
+              }}
+              className="absolute inset-0 pointer-events-none"
+            />
+
+            {/* Placa con el nombre en la parte inferior interna del retrato */}
+            <div
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(43,9,18,0.88) 0%, rgba(22,4,9,0.95) 100%)',
+              }}
+              className="absolute bottom-2.5 inset-x-3 py-1.5 px-3 rounded border border-[#c5a059]/80 text-center shadow-lg backdrop-blur-xs"
+            >
+              <p
+                style={{ fontFamily: "'Roboto Slab', serif" }}
+                className="text-xs sm:text-sm md:text-base font-bold text-[#f3d999] tracking-wide leading-tight drop-shadow"
+              >
+                P. Moisés Rojas Alcarraz
+              </p>
+            </div>
+          </div>
+
+          {/* Imagen PNG del marco antiguo superpuesta al frente */}
+          <img
+            src="/imagenes/marco-antiguo.png"
+            alt="Marco colonial antiguo"
+            className="relative z-10 w-full h-full object-contain pointer-events-none select-none block"
+          />
+        </div>
+      </div>
     </section>
   )
 }

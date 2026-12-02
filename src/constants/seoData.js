@@ -21,25 +21,25 @@ export const SEO_ROUTES_DATA = {
     image: `${SITE_URL}/imagenes/DSC_0640.jpg`,
   },
   '/historia': {
-    title: 'Historia y Creación — Parroquia San Jerónimo de Andahuaylas',
+    title: 'Historia del Templo — Parroquia San Jerónimo de Andahuaylas',
     description:
       'Crónica de la fundación virreinal (siglo XVI), doctrina colonial y memoria sagrada de la Parroquia San Jerónimo en el valle del Chumbao.',
     image: `${SITE_URL}/imagenes/DSC_0646.jpg`,
   },
   '/historia/creacion': {
-    title: 'Crónica y Fundación Virreinal — Parroquia San Jerónimo',
+    title: 'Historia del Templo — Parroquia San Jerónimo',
     description:
       'Memoria histórica, doctrina colonial y libro testimonial de la Parroquia San Jerónimo ambientado con el himno sacro virreinal Hanaqpachap Kusikuynin (1631).',
     image: `${SITE_URL}/imagenes/DSC_0646.jpg`,
   },
   '/historia/arquitectura': {
-    title: 'Arquitectura y Arte Virreinal — Parroquia San Jerónimo Andahuaylas',
+    title: 'Arquitectura y Arte Sacro — Parroquia San Jerónimo Andahuaylas',
     description:
       'Conoce el patrimonio arquitectónico de San Jerónimo: su torre exenta de piedra sillar, retablos barrocos en pan de oro, coro alto y pintura virreinal.',
     image: `${SITE_URL}/imagenes/retablo_mayor.jpg`,
   },
   '/historia/parrocos': {
-    title: 'Párrocos Históricos — Parroquia San Jerónimo de Andahuaylas',
+    title: 'Párrocos — Parroquia San Jerónimo de Andahuaylas',
     description:
       'Sucesión pastoral y memoria testimonial de los párrocos y sacerdotes que guiaron la Doctrina de San Jerónimo desde el siglo XVI hasta hoy.',
     image: `${SITE_URL}/imagenes/DSC_0661.jpg`,
@@ -78,13 +78,25 @@ export const SEO_ROUTES_DATA = {
     title: 'Documentales y Archivo Audiovisual — Parroquia San Jerónimo',
     description:
       'Registros litúrgicos, grabaciones en video del patrimonio monumental y documentales históricos de la Parroquia San Jerónimo de Andahuaylas.',
-    image: `${SITE_URL}/imagenes/imagenes arqui/20220526115812_IMG_7179.JPG`,
+    image: `${SITE_URL}/imagenes/imagenes arqui/20220526120009_IMG_7185.JPG`,
   },
   '/servicios': {
     title: 'Servicios Pastorales y Atención Parroquial — Parroquia San Jerónimo',
     description:
-      'Horarios de despacho parroquial, intenciones de Misa, unción de los enfermos, confesiones y emisión de constancias eclesiásticas.',
+      'Comedor Parroquial y programas de preparación sacramental y catequesis de la Parroquia San Jerónimo.',
     image: `${SITE_URL}/imagenes/DSC_0640.jpg`,
+  },
+  '/servicios/comedor': {
+    title: 'Comedor Parroquial — Parroquia San Jerónimo',
+    description:
+      'Obra social y servicio alimentario solidario de la Parroquia San Jerónimo para adultos mayores y familias vulnerables.',
+    image: `${SITE_URL}/imagenes/imagenes galeria/img051.jpg`,
+  },
+  '/servicios/preparacion': {
+    title: 'Preparación Sacramental y Catequesis — Parroquia San Jerónimo',
+    description:
+      'Horarios, inscripciones y requisitos de preparación para Primera Comunión, Confirmación y charlas pre-bautismales y pre-matrimoniales.',
+    image: `${SITE_URL}/imagenes/imagenes galeria/img074.jpg`,
   },
   '/galeria': {
     title: 'Galería Fotográfica y Patrimonio Sacro — Parroquia San Jerónimo',
@@ -97,6 +109,18 @@ export const SEO_ROUTES_DATA = {
     description:
       'Calendario litúrgico anual, Semana Santa, Corpus Christi y la Solemne Fiesta Patronal de San Jerónimo Doctor en el valle del Chumbao.',
     image: `${SITE_URL}/imagenes/imagenes arqui/14.jpg`,
+  },
+  '/comunidad/grupos': {
+    title: 'Grupos Parroquiales y Comunidades — Parroquia San Jerónimo',
+    description:
+      'Conoce e intégrate a la Pastoral Parroquial, Catequesis, Hermandades y Coros en la Parroquia San Jerónimo de Andahuaylas.',
+    image: `${SITE_URL}/imagenes/imagenes galeria/img053.jpg`,
+  },
+  '/comunidad/directorio': {
+    title: 'Directorio Parroquial — Parroquia San Jerónimo',
+    description:
+      'Directorio de sacerdotes, colaboradores y servidores que apoyan en la labor pastoral de la Parroquia San Jerónimo de Andahuaylas.',
+    image: `${SITE_URL}/imagenes/imagenes galeria/img074.jpg`,
   },
   '/grupos-parroquiales': {
     title: 'Grupos Parroquiales y Comunidades — Parroquia San Jerónimo',

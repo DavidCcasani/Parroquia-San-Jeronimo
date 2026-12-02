@@ -36,17 +36,36 @@ const CONTACT_PHONES = [
 ]
 
 function FloatingBubbles() {
-  const [activePanel, setActivePanel] = useState(null) // 'donar' | 'contacto' | null
+  const [activePanel, setActivePanel] = useState(null) // 'donar' | 'contacto' | 'sugerencias' | null
   const [isPlaying, setIsPlaying] = useState(false)
   const [isLoadingAudio, setIsLoadingAudio] = useState(false)
   const [copiedField, setCopiedField] = useState(null)
 
+  // Estado del Buzón de Sugerencias
+  const [suggestionName, setSuggestionName] = useState('')
+  const [suggestionType, setSuggestionType] = useState('Sugerencia Pastoral')
+  const [suggestionMessage, setSuggestionMessage] = useState('')
+  const [suggestionSent, setSuggestionSent] = useState(false)
+
   const audioRef = useRef(null)
   const panelRef = useRef(null)
   const buttonsRef = useRef(null)
+  const suggestionBtnRef = useRef(null)
 
   const togglePanel = (panel) => {
     setActivePanel((prev) => (prev === panel ? null : panel))
+  }
+
+  const handleSendSuggestion = (e) => {
+    e.preventDefault()
+    if (!suggestionMessage.trim()) return
+
+    setSuggestionSent(true)
+    setTimeout(() => {
+      setSuggestionSent(false)
+      setSuggestionName('')
+      setSuggestionMessage('')
+    }, 3000)
   }
 
   const handleCopy = (text, fieldId) => {
@@ -71,7 +90,8 @@ function FloatingBubbles() {
         panelRef.current &&
         !panelRef.current.contains(e.target) &&
         buttonsRef.current &&
-        !buttonsRef.current.contains(e.target)
+        !buttonsRef.current.contains(e.target) &&
+        (!suggestionBtnRef.current || !suggestionBtnRef.current.contains(e.target))
       ) {
         setActivePanel(null)
       }
@@ -419,6 +439,105 @@ function FloatingBubbles() {
               </div>
             </div>
           )}
+
+          {/* Panel de Buzón de Sugerencias */}
+          {activePanel === 'sugerencias' && (
+            <div>
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#5e1224]" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#5e1224]">
+                    Buzón de Sugerencias
+                  </h4>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActivePanel(null)}
+                  className="w-7 h-7 flex items-center justify-center rounded-full text-slate-400 hover:text-[#5e1224] hover:bg-slate-100 transition-colors cursor-pointer text-sm font-bold"
+                  aria-label="Cerrar modal"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <p className="mt-3 text-xs text-slate-600 leading-relaxed">
+                Tu opinión nos ayuda a mejorar el servicio pastoral, litúrgico y comunitario de nuestra Parroquia San Jerónimo.
+              </p>
+
+              {suggestionSent ? (
+                <div className="mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-center space-y-1.5">
+                  <svg
+                    className="w-7 h-7 text-emerald-600 mx-auto"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <p className="text-xs font-bold text-emerald-800">
+                    ¡Gracias por tu sugerencia!
+                  </p>
+                  <p className="text-[11px] text-emerald-700">
+                    Hemos recibido tu mensaje con mucha gratitud.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleSendSuggestion} className="mt-3.5 space-y-3">
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-[#5e1224] mb-1">
+                      Tu Nombre (Opcional)
+                    </label>
+                    <input
+                      type="text"
+                      value={suggestionName}
+                      onChange={(e) => setSuggestionName(e.target.value)}
+                      placeholder="Ej. Juan Pérez"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-800 focus:outline-none focus:border-[#5e1224] focus:bg-white transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-[#5e1224] mb-1">
+                      Motivo / Área
+                    </label>
+                    <select
+                      value={suggestionType}
+                      onChange={(e) => setSuggestionType(e.target.value)}
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-800 focus:outline-none focus:border-[#5e1224] focus:bg-white transition-colors"
+                    >
+                      <option value="Sugerencia Pastoral">Sugerencia Pastoral</option>
+                      <option value="Celebraciones y Liturgia">Celebraciones y Liturgia</option>
+                      <option value="Atención y Trámites">Atención y Trámites</option>
+                      <option value="Comedor y Obras Sociales">Comedor y Obras Sociales</option>
+                      <option value="Sitio Web Parroquial">Sitio Web Parroquial</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-[#5e1224] mb-1">
+                      Mensaje o Sugerencia *
+                    </label>
+                    <textarea
+                      rows="3"
+                      required
+                      value={suggestionMessage}
+                      onChange={(e) => setSuggestionMessage(e.target.value)}
+                      placeholder="Escribe aquí tu sugerencia o comentario para la parroquia..."
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-800 focus:outline-none focus:border-[#5e1224] focus:bg-white transition-colors resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#5e1224] hover:bg-[#480d1b] text-[#c5a059] border border-[#c5a059] text-xs font-bold uppercase tracking-wider shadow-md transition-all active:scale-98 cursor-pointer"
+                  >
+                    Enviar Sugerencia
+                  </button>
+                </form>
+              )}
+            </div>
+          )}
         </div>
       )}
 
@@ -565,6 +684,52 @@ function FloatingBubbles() {
               : isPlaying
               ? 'Radio María • En Vivo'
               : 'Radio María'}
+          </span>
+        </button>
+      </div>
+
+      {/* 4. Botón Flotante: Buzón de Sugerencias (Abajo de la Radio) */}
+      <div
+        ref={suggestionBtnRef}
+        className="fixed top-[calc(50%+8.75rem)] right-4 sm:right-6 -translate-y-1/2 z-40 select-none"
+      >
+        <button
+          type="button"
+          onClick={() => togglePanel('sugerencias')}
+          className={`group flex items-center flex-row-reverse rounded-full p-0 shadow-xl hover:shadow-2xl transition-all duration-300 cursor-pointer ${
+            activePanel === 'sugerencias'
+              ? 'bg-[#5e1224] text-[#c5a059] ring-2 ring-[#c5a059]'
+              : 'bg-white text-[#5e1224]'
+          }`}
+          aria-label="Buzón de Sugerencias"
+        >
+          <div
+            className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200 ${
+              activePanel === 'sugerencias' ? 'bg-[#5e1224]' : 'bg-white'
+            }`}
+          >
+            <svg
+              className={`w-5 h-5 transition-transform duration-300 group-hover:scale-110 ${
+                activePanel === 'sugerencias' ? 'text-[#c5a059]' : 'text-[#5e1224]'
+              }`}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              viewBox="0 0 24 24"
+            >
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              <line x1="9" y1="9" x2="15" y2="9" />
+              <line x1="9" y1="13" x2="13" y2="13" />
+            </svg>
+          </div>
+          <span
+            className={`max-w-0 overflow-hidden group-hover:max-w-xs group-hover:pl-3.5 group-hover:pr-1 text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all duration-300 ${
+              activePanel === 'sugerencias' ? 'text-[#c5a059]' : 'text-[#5e1224]'
+            }`}
+          >
+            Sugerencias
           </span>
         </button>
       </div>

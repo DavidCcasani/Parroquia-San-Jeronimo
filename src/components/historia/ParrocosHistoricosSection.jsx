@@ -54,7 +54,7 @@ function ParrocosHistoricosSection({ onSelectImage }) {
                         <img
                           src={parroco.photo}
                           alt={parroco.name}
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                          className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500"
                         />
                         <div className="absolute inset-0 bg-[#5e1224]/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                           <span className="px-3 py-1 rounded-full bg-white/95 text-[#5e1224] text-[11px] font-bold uppercase tracking-wider shadow inline-flex items-center gap-1.5">
