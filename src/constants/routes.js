@@ -25,6 +25,7 @@ export const PUBLICACIONES_SUBROUTES = [
 ]
 
 export const SERVICIOS_SUBROUTES = [
+  { id: 'asilo', path: '/servicios/asilo', label: 'Asilo de Ancianos' },
   { id: 'comedor', path: '/servicios/comedor', label: 'Comedor Parroquial' },
   { id: 'preparacion', path: '/servicios/preparacion', label: 'Preparación' },
 ]
@@ -111,7 +112,7 @@ export function resolveRouteInfo(path) {
 
   if (lower.startsWith('/servicios')) {
     const sub = lower.split('/')[2] || 'comedor'
-    const activeServicio = sub === 'preparacion' ? 'preparacion' : 'comedor'
+    const activeServicio = SERVICIOS_SUBROUTES.find((route) => route.id === sub)?.id || 'comedor'
     return { baseRoute: '/servicios', activeServicio }
   }
 

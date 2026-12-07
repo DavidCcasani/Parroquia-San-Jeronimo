@@ -124,104 +124,12 @@ export const CREACION_STAGES = [
 ]
 
 export const ARQUITECTURA_IMAGES = [
-  {
-    src: '/imagenes/imagenes arqui/14.jpg',
-    caption: 'Efigie colonial de San Jerónimo con manto verde bordado en oro y maqueta del templo.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/20220526115751_IMG_7176.JPG',
-    caption: 'Pintura mural virreinal en el arco del coro con motivos florales en rojo y azul.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/20220526115951_IMG_7184.JPG',
-    caption: 'Detalle central del fresco mural con flor de ocho pétalos y roleos coloniales.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/20220526120009_IMG_7185.JPG',
-    caption: 'Vista inferior de la baranda de forja artística y friso pictórico del coro.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/20220526120530_IMG_7197.JPG',
-    caption: 'Relieve superior del tachón de bronce con cabeza de ave sobre madera noble.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/20220526120601_IMG_7198.JPG',
-    caption: 'Vista lateral del herraje de bronce patinado en el portón del templo.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/20220526120642_IMG_7201.JPG',
-    caption: 'Escultura en bronce fundido que adorna y refuerza la carpintería colonial.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/20220526120845_IMG_7203.JPG',
-    caption: 'Aldaba monumental de bronce con follaje barroco y mascarón de león.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/20220526120903_IMG_7207.JPG',
-    caption: 'Detalle de la argolla y mascarón zoomorfo de la aldaba principal.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/20220526121133_IMG_7211.JPG',
-    caption: 'Torre campanario exenta de piedra sillar y calicanto con sus vanos y campanas.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/IMG_20200926_152647868.jpg',
-    caption: 'Platería colonial repujada con figura de ángel turiferario y flores en relieve.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/IMG_20200927_102218677.jpg',
-    caption: 'Campana mayor virreinal de bronce con vista hacia la plaza de San Jerónimo.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/WhatsApp Image 2025-09-05 at 12.06.19 PM (2).jpeg',
-    caption: 'San Jerónimo en el presbiterio bajo el Cristo Crucificado con manto bordado en oro.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/WhatsApp Image 2025-09-05 at 12.09.18 PM (1).jpeg',
-    caption: 'Aldabón barroco de bronce y clavazón colonial sobre la madera del portón.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/WhatsApp Image 2025-09-05 at 12.09.18 PM (2).jpeg',
-    caption: 'Portón principal tachonado enmarcado por las dovelas de piedra sillar de la portada.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/WhatsApp Image 2026-11-26 at 11.14.22 AM.jpeg',
-    caption: 'Frontal de plata repujada con el monograma IHS rodeado de roleos y follaje barroco.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/WhatsApp Image 2026-11-26 at 11.14.23 AM.jpeg',
-    caption: 'Pieza de orfebrería litúrgica en plata repujada con querubín central y motivos vegetales.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/WhatsApp Image 2026-11-26 at 11.14.23 AM (1).jpeg',
-    caption: 'Arco triunfal de piedra, arquerías laterales con pintura mural y retablo mayor al fondo.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/WhatsApp Image 2026-11-26 at 11.14.23 AM (2).jpeg',
-    caption: 'Nave central con vigas de madera vista y detalle del sagrario y columnas salomónicas del altar.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/WhatsApp Image 2026-11-26 at 11.14.23 AM (3).jpeg',
-    caption: 'Mosaico de detalles ornamentales: tallas barrocas, pintura mural, rejería y mascarón de bronce.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/WhatsApp Image 2026-11-26 at 11.14.23 AM (4).jpeg',
-    caption: 'Lienzo colonial de la Pasión y Crucifixión del Señor con marco tallado y dorado.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/WhatsApp Image 2026-11-26 at 11.14.23 AM (5).jpeg',
-    caption: 'Lienzo virreinal de la Natividad del Señor y Adoración de los Pastores («Gloria in Excelsis Deo»).',
-  },
-  {
-    src: '/imagenes/imagenes arqui/WhatsApp Image 2026-11-26 at 11.14.23 AM (6).jpeg',
-    caption: 'Perspectiva de la nave central desde el presbiterio hacia el portón principal y coro alto.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/WhatsApp Image 2026-11-26 at 11.14.23 AM (7).jpeg',
-    caption: 'Campanas centenarias de bronce en la torre espadaña con vista a la Plaza de Armas.',
-  },
-  {
-    src: '/imagenes/imagenes arqui/_MG_8461.JPG',
-    caption: 'Lienzo colonial de la Pasión de Cristo con marco tallado y dorado en pan de oro.',
-  },
+  { src: '/imagenes/patrimonio/portada-interior.webp', caption: 'Portada de piedra vista desde el interior, con el vano superior y las cerchas de la cubierta.' },
+  { src: '/imagenes/patrimonio/imagen-devocional.webp', caption: 'Imagen devocional en una hornacina de madera tallada y dorada, junto a la pila de piedra.' },
+  { src: '/imagenes/patrimonio/pila-de-piedra.webp', caption: 'Pila de piedra de pie tallado y borde labrado junto al muro del templo.' },
+  { src: '/imagenes/imagenes arqui/20220526121133_IMG_7211.JPG', caption: 'Vista exterior de la torre campanario.' },
+  { src: '/imagenes/imagenes arqui/20220526115751_IMG_7176.JPG', caption: 'Pintura mural en el arco del coro.' },
+  { src: '/imagenes/imagenes arqui/20220526120845_IMG_7203.JPG', caption: 'Herraje de bronce del portón principal.' },
+  { src: '/imagenes/retablo_mayor.jpg', caption: 'Retablo mayor del templo de San Jerónimo.' },
+  { src: '/imagenes/imagenes arqui/_MG_8461.JPG', caption: 'Lienzo de la Pasión de Cristo con marco tallado.' },
 ]

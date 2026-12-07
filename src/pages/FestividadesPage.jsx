@@ -414,7 +414,7 @@ function FestividadesPage() {
                         <line x1="8" y1="2" x2="8" y2="6" />
                         <line x1="3" y1="10" x2="21" y2="10" />
                       </svg>
-                      Programa de actividades por día:
+                      Programa por día
                     </span>
 
                     <div className="flex flex-wrap gap-1.5">
@@ -423,9 +423,10 @@ function FestividadesPage() {
                         return (
                           <button
                             key={dayItem.tab}
+                            aria-pressed={isSelected}
                             type="button"
                             onClick={() => handleSelectTab(fest.id, idx)}
-                            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                            className={`min-h-11 px-3 py-2 rounded-lg text-sm font-bold transition-all cursor-pointer ${
                               isSelected
                                 ? 'bg-[#5e1224] text-[#c5a059] border border-[#c5a059] shadow-xs'
                                 : 'bg-[#fdfaf3] hover:bg-[#5e1224]/10 text-slate-700 border border-[#c5a059]/40'
@@ -440,10 +441,10 @@ function FestividadesPage() {
 
                   {/* Contenido del día seleccionado */}
                   {activeDay && (
-                    <div className="p-3.5 sm:p-4 rounded-xl bg-[#fdfaf3] border border-[#c5a059]/40 space-y-2.5">
+                    <div className="p-4 sm:p-6 rounded-xl bg-[#fdfaf3] border border-[#c5a059]/40 space-y-2.5">
                       <h3
                         style={{ fontFamily: "'Roboto Slab', serif" }}
-                        className="text-xs sm:text-sm font-bold text-[#5e1224]"
+                        className="text-base sm:text-lg font-bold text-[#5e1224]"
                       >
                         {activeDay.heading}
                       </h3>
@@ -452,7 +453,7 @@ function FestividadesPage() {
                         {activeDay.activities.map((act, i) => (
                           <div
                             key={i}
-                            className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-xs sm:text-sm"
+                            className="grid grid-cols-[5rem_1fr] items-baseline gap-3 border-t border-[#c5a059]/30 py-2 text-sm sm:text-base"
                           >
                             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#5e1224]/10 text-[#5e1224] font-bold text-xs shrink-0 w-fit">
                               <svg

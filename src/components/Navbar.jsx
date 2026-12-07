@@ -15,6 +15,12 @@ function Navbar({
   currentPath,
   onNavigate,
 }) {
+  const mobileMenu = useRef(null)
+  const mobileGroups = {
+    '/historia': HISTORIA_SUBROUTES, '/tramites': TRAMITES_SUBROUTES,
+    '/publicaciones': PUBLICACIONES_SUBROUTES, '/servicios': SERVICIOS_SUBROUTES,
+    '/comunidad': COMUNIDAD_SUBROUTES,
+  }
   const [historiaOpen, setHistoriaOpen] = useState(false)
   const [tramitesOpen, setTramitesOpen] = useState(false)
   const [publicacionesOpen, setPublicacionesOpen] = useState(false)
@@ -89,7 +95,32 @@ function Navbar({
             className="h-10 sm:h-11 w-auto object-contain transition-all duration-300"
           />
         </a>
-        <ul className="flex items-center gap-4 lg:gap-5 xl:gap-7 text-xs lg:text-sm font-semibold uppercase tracking-wider text-[#c5a059] flex-wrap justify-end">
+        <details ref={mobileMenu} className="lg:hidden" onKeyDown={(event) => {
+          if (event.key === 'Escape') {
+            mobileMenu.current.open = false
+            mobileMenu.current.querySelector('summary').focus()
+          }
+        }}>
+          <summary className="cursor-pointer rounded-lg bg-[#5e1224] px-4 py-3 text-sm font-semibold text-white">Menú</summary>
+          <div className="absolute inset-x-0 top-full max-h-[65dvh] overflow-y-auto border-b border-[#c5a059] bg-white px-5 py-2 text-slate-900 shadow-lg">
+            {NAV_ROUTES.map(({path, label}) => {
+              const link = (route) => (
+                <a key={route.path} href={route.path} aria-current={lowerPath === route.path ? 'page' : undefined}
+                  className="block py-3 text-sm aria-[current=page]:font-bold"
+                  onClick={(event) => { mobileMenu.current.open = false; onNavigate(event, route.path) }}>
+                  {route.label}
+                </a>
+              )
+              return mobileGroups[path] ? (
+                <details key={path} className="border-b border-slate-100">
+                  <summary className="cursor-pointer py-3 font-semibold">{label}</summary>
+                  <div className="pl-4">{mobileGroups[path].map(link)}</div>
+                </details>
+              ) : link({path, label})
+            })}
+          </div>
+        </details>
+        <ul className="hidden lg:flex items-center gap-4 lg:gap-5 xl:gap-7 text-xs lg:text-sm font-semibold uppercase tracking-wider text-[#c5a059] flex-wrap justify-end">
           {NAV_ROUTES.map((route) => {
             const isActiveRoute =
               lowerPath === route.path ||

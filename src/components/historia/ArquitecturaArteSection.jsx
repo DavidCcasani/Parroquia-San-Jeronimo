@@ -4,7 +4,7 @@ function ArquitecturaArteSection({ onSelectImage }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {ARQUITECTURA_IMAGES.map((img) => (
-        <div
+        <button type="button"
           key={img.src}
           onClick={() =>
             onSelectImage({
@@ -14,9 +14,9 @@ function ArquitecturaArteSection({ onSelectImage }) {
               caption: img.caption,
             })
           }
-          className="group rounded-2xl overflow-hidden border-2 border-[#c5a059]/40 bg-white shadow-xs hover:border-[#5e1224] hover:shadow-lg transition-all cursor-pointer flex flex-col"
+          className="group text-left rounded-2xl overflow-hidden border-2 border-[#c5a059]/40 bg-white shadow-xs hover:border-[#5e1224] hover:shadow-lg transition-all cursor-pointer flex flex-col"
         >
-          <div className="relative h-64 w-full overflow-hidden bg-slate-100">
+          <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
             <img
               src={img.src}
               alt={img.caption}
@@ -25,11 +25,11 @@ function ArquitecturaArteSection({ onSelectImage }) {
             />
           </div>
           <div className="p-4 bg-white">
-            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
               {img.caption}
             </p>
           </div>
-        </div>
+        </button>
       ))}
     </div>
   )
