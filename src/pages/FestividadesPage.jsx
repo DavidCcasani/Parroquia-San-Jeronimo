@@ -60,7 +60,6 @@ const FESTIVIDADES_ANUALES = [
     day: '02',
     month: 'FEBRERO',
     title: 'Festividad de la Virgen de la Candelaria',
-    photo: '/imagenes/imagenes galeria/img118.jpg',
     desc: 'Fiesta de la Presentación del Señor y Purificación de Nuestra Señora. Los fieles acuden al templo portando cirios para su bendición y acompañan la procesión de la Mamacha Candelaria.',
     schedule: [
       {
@@ -137,7 +136,6 @@ const FESTIVIDADES_ANUALES = [
     day: 'MAY',
     month: 'JUNIO',
     title: 'Santu Yaykuy (Ingreso de los Santos)',
-    photo: '/imagenes/imagenes galeria/img153.jpg',
     desc: 'Tradicional llegada y recibimiento de las imágenes sagradas de los santos patronos desde las distintas comunidades y capillas hacia el Templo Matriz de San Jerónimo, ocho días antes de la solemnidad de Corpus Christi, entre cánticos, música tradicional y profunda fe comunitaria.',
     schedule: [
       {
@@ -189,7 +187,6 @@ const FESTIVIDADES_ANUALES = [
     day: 'OCTAVA',
     month: 'JUNIO',
     title: 'Santu Qarquy (Despedida y Retorno de los Santos)',
-    photo: '/imagenes/imagenes galeria/img161.jpg',
     desc: 'Emotiva despedida y peregrinación de retorno de las imágenes de los santos patronos hacia sus respectivas comunidades y capillas de origen, celebrada ocho días después del Corpus Christi con altares, comparsas, cánticos en quechua y el acompañamiento devoto del pueblo jeronimiano.',
     schedule: [
       {
@@ -372,7 +369,7 @@ function FestividadesPage() {
                 </div>
 
                 {/* Fotografía de referencia */}
-                <div className="w-full md:w-56 h-44 md:h-36 rounded-xl overflow-hidden border border-[#c5a059]/40 bg-slate-100 shrink-0">
+                {fest.photo && <div className="w-full md:w-56 h-44 md:h-36 rounded-xl overflow-hidden border border-[#c5a059]/40 bg-slate-100 shrink-0">
                   <img
                     src={fest.photo}
                     alt={fest.title}
@@ -381,6 +378,7 @@ function FestividadesPage() {
                   />
                 </div>
 
+                }
                 {/* Título y Descripción */}
                 <div className="flex-1 text-center md:text-left">
                   <h2

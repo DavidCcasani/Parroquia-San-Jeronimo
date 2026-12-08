@@ -1,4 +1,5 @@
 import PageShell from '../components/PageShell'
+import { contactos } from '../data/parroquia'
 
 // 1. Datos del Comedor Parroquial con fotos de referencia listas para reemplazar
 const COMEDOR_DATA = {
@@ -120,6 +121,11 @@ function ServiciosPage({ activeServicio = 'comedor' }) {
         <article className="mx-auto max-w-2xl rounded-xl border-l-4 border-[#c5a059] bg-[#faf6ed] p-6 sm:p-10">
           <h2 className="font-serif text-2xl text-[#5e1224]">Consultas sobre el asilo</h2>
           <p className="mt-4 leading-relaxed">Para solicitar información sobre el Asilo de Ancianos de San Jerónimo, acércate al despacho parroquial en la Plaza de Armas de San Jerónimo, Andahuaylas.</p>
+          {contactos.map(contacto => (
+            <a key={contacto.whatsapp} className="mt-4 inline-flex rounded-lg bg-[#5e1224] px-4 py-3 text-white" href={'https://wa.me/' + contacto.whatsapp}>
+              Consultar al despacho por WhatsApp
+            </a>
+          ))}
         </article>
       </PageShell>
     )
