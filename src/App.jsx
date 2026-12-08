@@ -15,15 +15,6 @@ import GaleriaPage from './pages/GaleriaPage'
 import FestividadesPage from './pages/FestividadesPage'
 import GruposParroquialesPage from './pages/GruposParroquialesPage'
 
-const images = [
-  '/imagenes/DSC_0640.jpg',
-  '/imagenes/DSC_0646.jpg',
-  '/imagenes/DSC_0661.jpg',
-  '/imagenes/retablo_mayor.jpg',
-  '/imagenes/imagenes arqui/20220526121133_IMG_7211.JPG',
-  '/imagenes/patrimonio/portada-interior.webp',
-]
-
 const PAGE_COMPONENTS = {
   '/tramites': TramitesPage,
   '/historia': HistoriaPage,
@@ -36,7 +27,6 @@ const PAGE_COMPONENTS = {
 }
 
 function App() {
-  const [currentIndex, setCurrentIndex] = useState(0)
   const [isNavAtTop, setIsNavAtTop] = useState(false)
   const [isCurtainUp, setIsCurtainUp] = useState(false)
   const [curtainDuration, setCurtainDuration] = useState(1000)
@@ -127,20 +117,7 @@ function App() {
   }, [])
 
   useEffect(() => {
-    if (!isHome || images.length <= 1) return
-
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % images.length)
-    }, 5000)
-
-    return () => clearInterval(timer)
-  }, [isHome])
-
-  useEffect(() => {
-    if (!isHome) {
-      setIsNavAtTop(true)
-      return
-    }
+    if (!isHome) return
 
     const handleScroll = () => {
       if (!navRef.current) return
@@ -160,7 +137,7 @@ function App() {
     <div className="min-h-screen flex flex-col bg-white text-slate-800">
       <IntroCurtain isCurtainUp={isCurtainUp} durationMs={curtainDuration} />
 
-      {isHome && <HeroCarousel images={images} currentIndex={currentIndex} />}
+      {isHome && <HeroCarousel />}
 
       <Navbar
         navRef={navRef}

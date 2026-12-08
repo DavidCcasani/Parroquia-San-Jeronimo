@@ -1,21 +1,41 @@
-function HeroCarousel({ images, currentIndex }) {
+import { useEffect, useState } from 'react'
+
+const images = [
+  { file: 'fachada', alt: 'Fachada principal del templo de San Jerónimo' },
+  { file: 'presbiterio', alt: 'Retablo dorado del presbiterio' },
+  { file: 'pintura-mural', alt: 'Motivos florales pintados en el arco del coro' },
+  { file: 'campanario', alt: 'Torre de piedra con sus campanas' },
+  { file: 'altar-crucificado', alt: 'Imagen de Cristo crucificado en un altar lateral' },
+  { file: 'portada-interior', alt: 'Portada de piedra vista desde la nave del templo' },
+]
+
+function HeroCarousel() {
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  useEffect(() => {
+    if (paused) return
+    const timer = setInterval(() => setCurrentIndex(i => (i + 1) % images.length), 5000)
+    return () => clearInterval(timer)
+  }, [paused])
+
   return (
     <section
       id="inicio"
       className="relative h-[85svh] min-h-96 sm:h-screen w-full overflow-hidden bg-black select-none"
     >
-      {images.map((src, index) => {
+      {images.map(({ file, alt }, index) => {
         const isActive = index === currentIndex
         return (
           <div
-            key={src}
+            key={file}
+            aria-hidden={!isActive}
             className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
               isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
             }`}
           >
             <img
-              src={src}
-              alt="" aria-hidden="true"
+              src={'/imagenes/patrimonio/' + file + '.webp'}
+              alt={alt}
               className={`h-full w-full object-cover transition-transform duration-[6000ms] ease-out ${
                 isActive ? 'scale-105' : 'scale-100'
               }`}
@@ -79,6 +99,11 @@ function HeroCarousel({ images, currentIndex }) {
           />
         </div>
       </div>
+      <button type="button" aria-label={paused ? 'Reanudar carrusel' : 'Pausar carrusel'}
+        onClick={() => setPaused(value => !value)}
+        className="absolute bottom-20 right-4 z-30 min-h-11 rounded-full bg-black/70 px-4 text-sm font-semibold text-white">
+        {paused ? 'Reanudar' : 'Pausar'} · {currentIndex + 1} / {images.length}
+      </button>
     </section>
   )
 }
