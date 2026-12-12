@@ -92,6 +92,10 @@ export const SEO_ROUTES_DATA = {
       'Obra social y servicio alimentario solidario de la Parroquia San Jerónimo para adultos mayores y familias vulnerables.',
     image: `${SITE_URL}/imagenes/imagenes galeria/img051.jpg`,
   },
+  '/servicios/asilo': {
+    title: 'Asilo de Ancianos — Parroquia San Jerónimo',
+    description: 'Información para consultar sobre el Asilo de Ancianos de San Jerónimo, Andahuaylas.',
+  },
   '/servicios/preparacion': {
     title: 'Preparación Sacramental y Catequesis — Parroquia San Jerónimo',
     description:

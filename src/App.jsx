@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import initialImages from 'virtual:imagenes'
 import { normalizePath, resolveRouteInfo } from './constants/routes'
 import useDynamicSeo from './hooks/useDynamicSeo'
 import IntroCurtain from './components/IntroCurtain'
@@ -16,17 +15,6 @@ import GaleriaPage from './pages/GaleriaPage'
 import FestividadesPage from './pages/FestividadesPage'
 import GruposParroquialesPage from './pages/GruposParroquialesPage'
 
-const DEFAULT_IMAGES = [
-  '/imagenes/DSC_0640.jpg',
-  '/imagenes/DSC_0646.jpg',
-  '/imagenes/DSC_0661.jpg',
-]
-
-const filterCarouselImages = (list) =>
-  Array.isArray(list)
-    ? list.filter((src) => !src.toLowerCase().includes('logo'))
-    : []
-
 const PAGE_COMPONENTS = {
   '/tramites': TramitesPage,
   '/historia': HistoriaPage,
@@ -39,11 +27,6 @@ const PAGE_COMPONENTS = {
 }
 
 function App() {
-  const filteredInitial = filterCarouselImages(initialImages)
-  const [images, setImages] = useState(
-    filteredInitial.length > 0 ? filteredInitial : DEFAULT_IMAGES
-  )
-  const [currentIndex, setCurrentIndex] = useState(0)
   const [isNavAtTop, setIsNavAtTop] = useState(false)
   const [isCurtainUp, setIsCurtainUp] = useState(false)
   const [curtainDuration, setCurtainDuration] = useState(1000)
@@ -134,32 +117,7 @@ function App() {
   }, [])
 
   useEffect(() => {
-    fetch('/api/imagenes')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((list) => {
-        const filtered = filterCarouselImages(list)
-        if (filtered.length > 0) {
-          setImages(filtered)
-        }
-      })
-      .catch(() => {})
-  }, [])
-
-  useEffect(() => {
-    if (!isHome || images.length <= 1) return
-
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % images.length)
-    }, 5000)
-
-    return () => clearInterval(timer)
-  }, [isHome, images.length])
-
-  useEffect(() => {
-    if (!isHome) {
-      setIsNavAtTop(true)
-      return
-    }
+    if (!isHome) return
 
     const handleScroll = () => {
       if (!navRef.current) return
@@ -179,7 +137,7 @@ function App() {
     <div className="min-h-screen flex flex-col bg-white text-slate-800">
       <IntroCurtain isCurtainUp={isCurtainUp} durationMs={curtainDuration} />
 
-      {isHome && <HeroCarousel images={images} currentIndex={currentIndex} />}
+      {isHome && <HeroCarousel />}
 
       <Navbar
         navRef={navRef}

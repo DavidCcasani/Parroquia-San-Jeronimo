@@ -1,4 +1,5 @@
 import PageShell from '../components/PageShell'
+import { contactos } from '../data/parroquia'
 
 // 1. Datos del Comedor Parroquial con fotos de referencia listas para reemplazar
 const COMEDOR_DATA = {
@@ -114,6 +115,22 @@ const PREPARACION_PROGRAMAS = [
 ]
 
 function ServiciosPage({ activeServicio = 'comedor' }) {
+  if (activeServicio === 'asilo') {
+    return (
+      <PageShell title="Asilo de Ancianos">
+        <article className="mx-auto max-w-2xl rounded-xl border-l-4 border-[#c5a059] bg-[#faf6ed] p-6 sm:p-10">
+          <h2 className="font-serif text-2xl text-[#5e1224]">Consultas sobre el asilo</h2>
+          <p className="mt-4 leading-relaxed">Para solicitar información sobre el Asilo de Ancianos de San Jerónimo, acércate al despacho parroquial en la Plaza de Armas de San Jerónimo, Andahuaylas.</p>
+          {contactos.map(contacto => (
+            <a key={contacto.whatsapp} className="mt-4 inline-flex rounded-lg bg-[#5e1224] px-4 py-3 text-white" href={'https://wa.me/' + contacto.whatsapp}>
+              Consultar al despacho por WhatsApp
+            </a>
+          ))}
+        </article>
+      </PageShell>
+    )
+  }
+
   const isPreparacion = activeServicio === 'preparacion'
 
   return (
@@ -127,14 +144,14 @@ function ServiciosPage({ activeServicio = 'comedor' }) {
       {isPreparacion ? (
         /* VISTA 2: PREPARACIÓN SACRAMENTAL Y CATEQUESIS */
         <div className="max-w-5xl mx-auto space-y-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 gap-5">
             {PREPARACION_PROGRAMAS.map((prog) => (
               <article
                 key={prog.id}
-                className="group rounded-2xl overflow-hidden border-2 border-[#c5a059]/40 bg-white shadow-xs hover:border-[#5e1224] hover:shadow-xl transition-all flex flex-col"
+                className="group rounded-2xl overflow-hidden border-2 border-[#c5a059]/40 bg-white shadow-xs hover:border-[#5e1224] hover:shadow-xl transition-all flex flex-col sm:grid sm:grid-cols-[minmax(10rem,30%)_1fr]"
               >
                 {/* Fotografía del programa */}
-                <div className="relative h-52 w-full overflow-hidden bg-slate-100 border-b border-[#c5a059]/30">
+                <div className="relative h-48 sm:h-full w-full overflow-hidden bg-slate-100 border-b border-[#c5a059]/30">
                   <img
                     src={prog.photo}
                     alt={prog.title}
@@ -147,7 +164,7 @@ function ServiciosPage({ activeServicio = 'comedor' }) {
                 </div>
 
                 {/* Contenido de la tarjeta */}
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div>
                     <h2
                       style={{ fontFamily: "'Roboto Slab', serif" }}

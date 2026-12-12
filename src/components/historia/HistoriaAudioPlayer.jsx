@@ -81,7 +81,7 @@ function HistoriaAudioPlayer() {
       <audio ref={audioRef} src="/audio/historia.mp3" loop preload="auto" />
 
       {/* Control flotante discreto en la esquina inferior izquierda */}
-      <div className="fixed bottom-6 left-6 z-40 flex items-center gap-2">
+      <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-3 sm:bottom-6 sm:left-6 z-40 flex items-center gap-2">
         <button
           type="button"
           onClick={togglePlay}

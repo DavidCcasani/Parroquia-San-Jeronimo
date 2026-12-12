@@ -256,7 +256,50 @@ const INTERIOR_PAGES = [
   },
 ]
 
-function CreacionHistoriaSection({ onSelectImage }) {
+function MobileBook({ onSelectImage }) {
+  const [index, setIndex] = useState(0)
+  const page = INTERIOR_PAGES[index]
+  return (
+    <div className="mx-auto max-w-prose">
+      <audio className="mb-4 w-full" src="/audio/historia.mp3" controls preload="none" aria-label="Ambiente sacro" />
+      <label className="block text-sm font-semibold text-[#5e1224]">Ir a la página
+        <select className="mt-2 block w-full rounded-lg border border-[#c5a059] bg-white p-3" value={index} onChange={e => setIndex(Number(e.target.value))}>
+          {INTERIOR_PAGES.map((entry, i) => <option key={entry.roman} value={i}>{entry.roman} · {entry.section}</option>)}
+        </select>
+      </label>
+      <article aria-live="polite" className="my-4 border-y border-[#c5a059] bg-[#faf6ed] px-5 py-7">
+        <span className="text-sm text-[#795c32]">{page.roman} / XXX</span>
+        <h2 className="my-3 font-serif text-2xl text-[#5e1224]">{page.section}</h2>
+        {page.type === 'text' ? <p className="font-serif text-lg leading-relaxed">{page.text}</p> : (
+          <figure>
+            <button type="button" onClick={() => onSelectImage(page)} aria-label={'Ampliar: ' + page.title}>
+              <img src={page.src} alt={page.title} className="w-full rounded" />
+            </button>
+            <figcaption className="mt-3 text-sm">{page.caption}</figcaption>
+          </figure>
+        )}
+        {page.author && <p className="mt-4 text-sm">{page.author}</p>}
+      </article>
+      <nav aria-label="Páginas del libro" className="flex justify-between gap-2">
+        <button className="rounded-lg border px-4 py-3 disabled:opacity-40" disabled={!index} onClick={() => setIndex(index - 1)}>Anterior</button>
+        <button className="rounded-lg bg-[#5e1224] px-4 py-3 text-white disabled:opacity-40" disabled={index === INTERIOR_PAGES.length - 1} onClick={() => setIndex(index + 1)}>Siguiente</button>
+      </nav>
+    </div>
+  )
+}
+
+function CreacionHistoriaSection(props) {
+  const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 639px)').matches)
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 639px)')
+    const update = event => setCompact(event.matches)
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+  return compact ? <MobileBook {...props} /> : <DesktopBook {...props} />
+}
+
+function DesktopBook({ onSelectImage }) {
   const bookContainerRef = useRef(null)
   const pagesSourceRef = useRef(null)
   const pageFlipRef = useRef(null)
@@ -267,7 +310,7 @@ function CreacionHistoriaSection({ onSelectImage }) {
   const [orientation, setOrientation] = useState('landscape')
   const [isPlayingAudio, setIsPlayingAudio] = useState(false)
   const [isMutedAudio, setIsMutedAudio] = useState(false)
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true)
+  const [isAutoPlaying, setIsAutoPlaying] = useState(false)
 
   const lastManualNavRef = useRef(0)
   const hasHoverOpenedRef = useRef(false)
@@ -648,7 +691,12 @@ function CreacionHistoriaSection({ onSelectImage }) {
 
           <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 order-last sm:order-none w-full sm:w-auto justify-center">
             <span className="text-xs sm:text-sm font-bold text-[#5e1224] tracking-wide font-serif">
-              {getPageLabel()}
+              <label className="inline-flex items-center gap-2">Página
+                <select aria-label="Ir a la página" className="rounded border border-[#c5a059] bg-white px-2 py-2" value={currentPage} onChange={e => handleGoTo(Number(e.target.value))}>
+                  {Array.from({ length: totalPages }, (_, i) => <option key={i} value={i}>{i === 0 ? 'Portada' : i === totalPages - 1 ? 'Contraportada' : INTERIOR_PAGES[i - 1]?.roman}</option>)}
+                </select>
+              </label>
+              <span className="sr-only">{getPageLabel()}</span>
             </span>
 
             <button

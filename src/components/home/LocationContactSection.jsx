@@ -1,3 +1,5 @@
+import { contactos } from '../../data/parroquia'
+
 function LocationContactSection() {
   return (
     <section id="ubicacion" className="max-w-7xl mx-auto px-6 sm:px-10 py-24">
@@ -36,12 +38,11 @@ function LocationContactSection() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-[#5e1224]/20">
-            <div>
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-[#5e1224]">
-                Teléfono / WhatsApp
-              </h3>
-              <p className="mt-2 text-sm text-white/95">+51 (083) 000-000</p>
-            </div>
+            {contactos.map(c => <div key={c.nombre}>
+              <p className="font-semibold text-[#5e1224]">{c.nombre}</p>
+              <a className="underline" href={'tel:' + c.telefono.replace(/\s/g, '')}>{c.telefono}</a>
+              <a className="mt-2 block underline" href={'https://wa.me/' + c.whatsapp}>Escribir por WhatsApp</a>
+            </div>)}
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-widest text-[#5e1224]">
                 Correo Electrónico
