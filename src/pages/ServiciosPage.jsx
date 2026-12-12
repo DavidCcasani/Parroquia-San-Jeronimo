@@ -1,11 +1,12 @@
 import PageShell from '../components/PageShell'
 import { contactos } from '../data/parroquia'
+import ImagePlaceholder from '../components/ImagePlaceholder'
 
-// 1. Datos del Comedor Parroquial con fotos de referencia listas para reemplazar
+// Datos del Comedor Parroquial con fotografías de la parroquia.
 const COMEDOR_DATA = {
   badge: 'Caridad y Servicio Cristiano',
   title: 'Comedor Parroquial de San Jerónimo',
-  mainPhoto: '/imagenes/imagenes galeria/img051.jpg',
+  mainPhoto: '/imagenes/comedor/comedor-1.jpeg',
   description:
     'Una obra de amor y solidaridad impulsada por nuestra parroquia para brindar alimentación diaria, acogida fraterna y compañía espiritual a los adultos mayores en situación vulnerable, niños y hermanos más necesitados de nuestra comunidad.',
   cards: [
@@ -32,9 +33,9 @@ const COMEDOR_DATA = {
     },
   ],
   gallery: [
-    '/imagenes/imagenes galeria/img052.jpg',
-    '/imagenes/imagenes galeria/img053.jpg',
-    '/imagenes/imagenes galeria/img122.jpg',
+    '/imagenes/comedor/comedor-2.jpeg',
+    '/imagenes/comedor/comedor-3.jpeg',
+    '/imagenes/comedor/comedor-4.jpeg',
   ],
 }
 
@@ -152,12 +153,7 @@ function ServiciosPage({ activeServicio = 'comedor' }) {
               >
                 {/* Fotografía del programa */}
                 <div className="relative h-48 sm:h-full w-full overflow-hidden bg-slate-100 border-b border-[#c5a059]/30">
-                  <img
-                    src={prog.photo}
-                    alt={prog.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 block"
-                  />
+                  <ImagePlaceholder className="h-full w-full min-h-48" />
                   <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#5e1224] text-[#c5a059] border border-[#c5a059] text-[10px] font-bold uppercase tracking-wider shadow">
                     {prog.badge}
                   </span>

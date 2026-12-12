@@ -6,8 +6,7 @@ export const SACRAMENTS = {
     anticipation: 'Inscripción 1 mes antes de la fecha en la parroquia',
     requirements: [
       'Inscripción 1 mes antes de la fecha en la parroquia.',
-      'Presentar partida de nacimiento y/o fotocopia de DNI (de 0 a 16 años).',
-      'Partida de nacimiento (17 años a más).',
+      'Presentar partida de nacimiento y/o fotocopia de DNI.',
       'Presentar copia de DNI de los padrinos.',
       'Los padrinos tienen que ser casados por la Iglesia Católica (presentar partida de matrimonio católico).',
       'Padrinos solteros sin convivir (presentar partida de confirmación).',

@@ -1,7 +1,7 @@
-import { useState } from 'react'
 import PageShell from '../components/PageShell'
+import ImagePlaceholder from '../components/ImagePlaceholder'
 
-// Lista cronológica de Festividades con fotos de referencia y cronograma por días (Propuesta 2: Pestañas por día)
+// Lista cronológica de festividades con el programa completo de cada celebración.
 const FESTIVIDADES_ANUALES = [
   {
     id: 'bajada-de-reyes',
@@ -242,6 +242,15 @@ const FESTIVIDADES_ANUALES = [
     ],
   },
   {
+    id: 'senor-de-la-exaltacion',
+    day: '14',
+    month: 'SEPT',
+    title: 'Señor de la Exaltación',
+    photo: '/imagenes/patrimonio/altar-crucificado.webp',
+    desc: 'Cada 14 de septiembre, la comunidad de San Jerónimo celebra al Señor de la Exaltación. La festividad incluye vísperas, misa y procesión. Los horarios de cada año se confirmarán en el programa parroquial.',
+    schedule: [],
+  },
+  {
     id: 'san-jeronimo',
     day: '30',
     month: 'SEPT',
@@ -331,25 +340,11 @@ const FESTIVIDADES_ANUALES = [
 ]
 
 function FestividadesPage() {
-  // Guarda el índice de la pestaña activa para cada festividad (por defecto 0)
-  const [activeTabs, setActiveTabs] = useState({})
-
-  const handleSelectTab = (festId, tabIdx) => {
-    setActiveTabs((prev) => ({
-      ...prev,
-      [festId]: tabIdx,
-    }))
-  }
-
   return (
     <PageShell title="Festividades Religiosas">
       <div className="max-w-5xl mx-auto space-y-6">
-        {FESTIVIDADES_ANUALES.map((fest) => {
-          const currentTabIdx = activeTabs[fest.id] ?? 0
-          const activeDay = fest.schedule?.[currentTabIdx]
-
-          return (
-            <article
+        {FESTIVIDADES_ANUALES.map((fest) => (
+          <article
               key={fest.id}
               className="group rounded-2xl border-2 border-[#c5a059]/40 bg-white shadow-xs hover:border-[#5e1224] hover:shadow-lg transition-all p-5 sm:p-6"
             >
@@ -368,17 +363,11 @@ function FestividadesPage() {
                   </span>
                 </div>
 
-                {/* Fotografía de referencia */}
-                {fest.photo && <div className="w-full md:w-56 h-44 md:h-36 rounded-xl overflow-hidden border border-[#c5a059]/40 bg-slate-100 shrink-0">
-                  <img
-                    src={fest.photo}
-                    alt={fest.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 block"
-                  />
+                <div className="w-full md:w-56 h-44 md:h-36 rounded-xl overflow-hidden border border-[#c5a059]/40 bg-slate-100 shrink-0">
+                  {fest.id === 'senor-de-la-exaltacion'
+                    ? <img src={fest.photo} alt="Imagen del Señor de la Exaltación en el templo de San Jerónimo" loading="lazy" className="w-full h-full object-cover block" />
+                    : <ImagePlaceholder className="h-full w-full" />}
                 </div>
-
-                }
                 {/* Título y Descripción */}
                 <div className="flex-1 text-center md:text-left">
                   <h2
@@ -393,94 +382,35 @@ function FestividadesPage() {
                 </div>
               </div>
 
-              {/* Pestañas interactivas por día (Propuesta 2) */}
-              {fest.schedule && fest.schedule.length > 0 && (
-                <div className="mt-5 pt-4 border-t border-[#c5a059]/30">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#5e1224]/80 flex items-center gap-1.5">
-                      <svg
-                        className="w-3.5 h-3.5 text-[#c5a059]"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                        <line x1="16" y1="2" x2="16" y2="6" />
-                        <line x1="8" y1="2" x2="8" y2="6" />
-                        <line x1="3" y1="10" x2="21" y2="10" />
-                      </svg>
-                      Programa por día
-                    </span>
-
-                    <div className="flex flex-wrap gap-1.5">
-                      {fest.schedule.map((dayItem, idx) => {
-                        const isSelected = idx === currentTabIdx
-                        return (
-                          <button
-                            key={dayItem.tab}
-                            aria-pressed={isSelected}
-                            type="button"
-                            onClick={() => handleSelectTab(fest.id, idx)}
-                            className={`min-h-11 px-3 py-2 rounded-lg text-sm font-bold transition-all cursor-pointer ${
-                              isSelected
-                                ? 'bg-[#5e1224] text-[#c5a059] border border-[#c5a059] shadow-xs'
-                                : 'bg-[#fdfaf3] hover:bg-[#5e1224]/10 text-slate-700 border border-[#c5a059]/40'
-                            }`}
-                          >
-                            {dayItem.tab}
-                          </button>
-                        )
-                      })}
-                    </div>
+              {fest.schedule?.length > 0 && (
+                <details className="group/program mt-5 border-t border-[#c5a059]/30 pt-4">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg bg-[#fdfaf3] px-4 py-3 font-semibold text-[#5e1224] hover:bg-[#c5a059]/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5e1224] [&::-webkit-details-marker]:hidden">
+                    <span>Ver programa completo</span>
+                    <svg aria-hidden="true" className="h-5 w-5 shrink-0 transition-transform group-open/program:rotate-180" viewBox="0 0 20 20" fill="none">
+                      <path d="m4 7 6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </summary>
+                  <div className="mt-5 border-l-2 border-[#c5a059]/50 pl-4 sm:pl-6">
+                    {fest.schedule.map((dayItem, dayIndex) => (
+                      <section key={`${fest.id}-${dayIndex}`} className="relative pb-6 last:pb-0">
+                        <span aria-hidden="true" className="absolute -left-[1.35rem] top-1.5 h-2.5 w-2.5 rounded-full bg-[#5e1224] sm:-left-[1.85rem]" />
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#8a6233]">{dayItem.tab}</p>
+                        <h3 className="mt-1 font-serif text-lg font-bold text-[#5e1224]">{dayItem.heading}</h3>
+                        <ul className="mt-3 space-y-2">
+                          {dayItem.activities.map((activity, activityIndex) => (
+                            <li key={activityIndex} className="grid grid-cols-[5.5rem_1fr] gap-3 text-sm leading-relaxed sm:grid-cols-[6.5rem_1fr] sm:text-base">
+                              <time className="font-bold text-[#5e1224]">{activity.time}</time>
+                              <span className="text-slate-700">{activity.text}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    ))}
                   </div>
-
-                  {/* Contenido del día seleccionado */}
-                  {activeDay && (
-                    <div className="p-4 sm:p-6 rounded-xl bg-[#fdfaf3] border border-[#c5a059]/40 space-y-2.5">
-                      <h3
-                        style={{ fontFamily: "'Roboto Slab', serif" }}
-                        className="text-base sm:text-lg font-bold text-[#5e1224]"
-                      >
-                        {activeDay.heading}
-                      </h3>
-
-                      <div className="space-y-2">
-                        {activeDay.activities.map((act, i) => (
-                          <div
-                            key={i}
-                            className="grid grid-cols-[5rem_1fr] items-baseline gap-3 border-t border-[#c5a059]/30 py-2 text-sm sm:text-base"
-                          >
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#5e1224]/10 text-[#5e1224] font-bold text-xs shrink-0 w-fit">
-                              <svg
-                                className="w-3 h-3 text-[#5e1224]"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2.2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              >
-                                <circle cx="12" cy="12" r="10" />
-                                <polyline points="12 6 12 12 16 14" />
-                              </svg>
-                              {act.time}
-                            </span>
-                            <span className="text-slate-700 leading-relaxed">
-                              {act.text}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
+                </details>
               )}
-            </article>
-          )
-        })}
+          </article>
+        ))}
       </div>
     </PageShell>
   )

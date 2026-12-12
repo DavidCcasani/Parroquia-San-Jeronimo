@@ -1,4 +1,5 @@
 import PageShell from '../components/PageShell'
+import ImagePlaceholder from '../components/ImagePlaceholder'
 
 // Lista de Grupos Parroquiales con fotos de referencia listas para reemplazar
 const GRUPOS_PARROQUIALES = [
@@ -23,7 +24,7 @@ const GRUPOS_PARROQUIALES = [
   {
     id: 'centro-cultural-kusi-warmas',
     name: 'Centro Cultural Parroquial Kusi Warmas (Redes Sociales)',
-    photo: '/imagenes/grupos/centro-cultural-kusi-warmas.jpg',
+    photo: '/imagenes/grupos/centro-cultural-confirmado.jpeg',
     desc: 'Espacio cultural, formativo y de comunicación digital de la parroquia que impulsa el arte, la identidad juvenil y la difusión evangelizadora a través de las redes sociales y medios audiovisuales.',
   },
   {
@@ -59,7 +60,7 @@ const GRUPOS_PARROQUIALES = [
   {
     id: 'coro-procesional-virgen-dolorosa',
     name: 'Coro Procesional Virgen Dolorosa',
-    photo: '/imagenes/grupos/coro-procesional.jpg',
+    photo: '/imagenes/grupos/coro-procesional-confirmado.jpeg',
     desc: 'Coro tradicional encargado de entonar los cánticos penitenciales, himnos sacros en quechua y castellano, y plegarias marianas durante las procesiones solemnes y la Semana Santa en San Jerónimo.',
   },
   {
@@ -70,70 +71,26 @@ const GRUPOS_PARROQUIALES = [
   },
 ]
 
-// Directorio de personas que apoyan en la iglesia (solo foto, nombre y cargo)
 const DIRECTORIO_PERSONAS = [
-  {
-    id: 'dir-1',
-    name: 'P. Moisés Rojas Alcarraz',
-    role: 'Párroco de San Jerónimo',
-    photo: '/imagenes/parrocos/Parroco 2016-......jpg',
-  },
-  {
-    id: 'dir-2',
-    name: 'Pbro. Víctor Raúl Huamán',
-    role: 'Vicario Parroquial',
-    photo: '/imagenes/imagenes galeria/img070.jpg',
-  },
-  {
-    id: 'dir-3',
-    name: 'María Elena Quispe Palomino',
-    role: 'Secretaría y Despacho Parroquial',
-    photo: '/imagenes/imagenes galeria/54.jpg',
-  },
-  {
-    id: 'dir-4',
-    name: 'Juan Carlos Altamirano Rojas',
-    role: 'Sacristán Mayor',
-    photo: '/imagenes/imagenes galeria/52.jpg',
-  },
-  {
-    id: 'dir-5',
-    name: 'Rosaura Céspedes de Huamán',
-    role: 'Coordinadora de Catequesis',
-    photo: '/imagenes/imagenes galeria/39.jpg',
-  },
-  {
-    id: 'dir-6',
-    name: 'Pedro Pablo Silvera Carrasco',
-    role: 'Coordinador de Pastoral Rural',
-    photo: '/imagenes/imagenes galeria/img007.jpg',
-  },
-  {
-    id: 'dir-7',
-    name: 'Carmen Luzmina Vivanco',
-    role: 'Responsable del Comedor Parroquial',
-    photo: '/imagenes/imagenes galeria/img051.jpg',
-  },
-  {
-    id: 'dir-8',
-    name: 'Luis Alberto Samanez Flores',
-    role: 'Coordinador del Equipo de Liturgia',
-    photo: '/imagenes/imagenes galeria/img027.jpg',
-  },
-  {
-    id: 'dir-9',
-    name: 'Lucía Fernanda Vivanco Soto',
-    role: 'Coordinadora de Pastoral Juvenil',
-    photo: '/imagenes/grupos/centro-cultural-kusi-warmas.jpg',
-  },
+  { id: 'obispo', role: 'Obispo' },
+  { id: 'parroco', name: 'P. Moisés Rojas Alcarraz', role: 'Párroco', photo: '/imagenes/parrocos/Parroco 2016-......jpg' },
+  { id: 'vicario', role: 'Vicario' },
+  { id: 'comite-pastoral', role: 'Comité Pastoral Parroquial' },
+  { id: 'comite-economico', role: 'Comité de Asuntos Económicos' },
+  { id: 'secretaria', role: 'Secretaría' },
+  { id: 'sacristan', role: 'Sacristán' },
+  { id: 'catequistas-rurales', role: 'Catequistas rurales' },
+  { id: 'imagen-institucional', role: 'Imagen institucional' },
+  { id: 'historiador', role: 'Historiador' },
 ]
 
 function GruposParroquialesPage({ activeComunidad = 'directorio' }) {
   const isDirectorio = activeComunidad === 'directorio'
+  const isPueblos = activeComunidad === 'pueblos'
 
   return (
     <PageShell
-      title={isDirectorio ? 'Directorio Parroquial' : 'Grupos Parroquiales'}
+      title={isDirectorio ? 'Directorio Parroquial' : isPueblos ? 'Pueblos que atendemos' : 'Grupos Parroquiales'}
     >
       {isDirectorio ? (
         /* VISTA 1: DIRECTORIO DE PERSONAS QUE APOYAN EN LA IGLESIA (3 columnas, solo Foto, Nombre y Cargo) */
@@ -145,12 +102,7 @@ function GruposParroquialesPage({ activeComunidad = 'directorio' }) {
             >
               {/* Fotografía */}
               <div className="w-full aspect-[4/4.3] overflow-hidden bg-slate-100 border-b border-[#c5a059]/30">
-                <img
-                  src={person.photo}
-                  alt={person.name}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 block"
-                />
+                {person.photo ? <img src={person.photo} alt={person.name} loading="lazy" className="w-full h-full object-cover block" /> : <ImagePlaceholder className="h-full w-full" />}
               </div>
 
               {/* Solo Nombre y Cargo */}
@@ -159,7 +111,7 @@ function GruposParroquialesPage({ activeComunidad = 'directorio' }) {
                   style={{ fontFamily: "'Roboto Slab', serif" }}
                   className="text-base font-bold text-[#5e1224] leading-snug"
                 >
-                  {person.name}
+                  {person.name || 'Nombre por confirmar'}
                 </h2>
                 <div className="my-2 mx-auto h-0.5 w-8 bg-[#c5a059]" />
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
@@ -168,6 +120,10 @@ function GruposParroquialesPage({ activeComunidad = 'directorio' }) {
               </div>
             </article>
           ))}
+        </div>
+      ) : isPueblos ? (
+        <div className="mx-auto max-w-3xl rounded-2xl border border-[#c5a059]/40 bg-white p-8 text-center text-slate-600">
+          Lista de pueblos y comunidades pendiente de completar.
         </div>
       ) : (
         /* VISTA 1: GRUPOS PARROQUIALES */
@@ -182,14 +138,11 @@ function GruposParroquialesPage({ activeComunidad = 'directorio' }) {
                   isReverse ? 'md:flex-row-reverse' : 'md:flex-row'
                 }`}
               >
-                {/* Fotografía de referencia del grupo */}
+                {/* Fotografía confirmada o espacio pendiente */}
                 <div className="md:w-5/12 relative h-56 sm:h-64 md:h-full overflow-hidden bg-slate-100 shrink-0">
-                  <img
-                    src={group.photo}
-                    alt={group.name}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 block"
-                  />
+                  {['coro-procesional-virgen-dolorosa', 'centro-cultural-kusi-warmas'].includes(group.id)
+                    ? <img src={group.photo} alt={group.name} loading="lazy" className="h-full w-full object-cover" />
+                    : <ImagePlaceholder className="h-full w-full" />}
                 </div>
 
                 {/* Descripción del grupo parroquial */}

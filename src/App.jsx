@@ -131,6 +131,13 @@ function App() {
   }, [isHome])
 
   const navIsWhite = !isHome || isNavAtTop
+  const revealNav = () => {
+    if (!isHome || !navRef.current) return
+    const navTop = navRef.current.getBoundingClientRect().top
+    if (navTop > 4) {
+      window.scrollTo({ top: window.scrollY + navTop, behavior: 'smooth' })
+    }
+  }
   const ActivePage = PAGE_COMPONENTS[routeInfo.baseRoute]
 
   return (
@@ -145,6 +152,7 @@ function App() {
         navIsWhite={navIsWhite}
         currentPath={currentPath}
         onNavigate={navigate}
+        onOpenSubmenu={revealNav}
       />
 
       {isHome ? (

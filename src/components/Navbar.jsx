@@ -14,6 +14,7 @@ function Navbar({
   navIsWhite,
   currentPath,
   onNavigate,
+  onOpenSubmenu,
 }) {
   const mobileMenu = useRef(null)
   const mobileGroups = {
@@ -113,7 +114,7 @@ function Navbar({
               )
               return mobileGroups[path] ? (
                 <details key={path} className="border-b border-slate-100">
-                  <summary className="cursor-pointer py-3 font-semibold">{label}</summary>
+                  <summary onClick={onOpenSubmenu} className="cursor-pointer py-3 font-semibold">{label}</summary>
                   <div className="pl-4">{mobileGroups[path].map(link)}</div>
                 </details>
               ) : link({path, label})
@@ -137,6 +138,7 @@ function Navbar({
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation()
+                      onOpenSubmenu()
                       setTramitesOpen(false)
                       setPublicacionesOpen(false)
                       setServiciosOpen(false)
@@ -210,6 +212,7 @@ function Navbar({
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation()
+                      onOpenSubmenu()
                       setHistoriaOpen(false)
                       setPublicacionesOpen(false)
                       setServiciosOpen(false)
@@ -283,6 +286,7 @@ function Navbar({
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation()
+                      onOpenSubmenu()
                       setHistoriaOpen(false)
                       setTramitesOpen(false)
                       setServiciosOpen(false)
@@ -356,6 +360,7 @@ function Navbar({
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation()
+                      onOpenSubmenu()
                       setHistoriaOpen(false)
                       setTramitesOpen(false)
                       setPublicacionesOpen(false)
@@ -429,6 +434,7 @@ function Navbar({
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation()
+                      onOpenSubmenu()
                       setHistoriaOpen(false)
                       setTramitesOpen(false)
                       setPublicacionesOpen(false)

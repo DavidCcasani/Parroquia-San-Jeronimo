@@ -81,7 +81,7 @@ export const SEO_ROUTES_DATA = {
     image: `${SITE_URL}/imagenes/imagenes arqui/20220526120009_IMG_7185.JPG`,
   },
   '/servicios': {
-    title: 'Servicios Pastorales y Atención Parroquial — Parroquia San Jerónimo',
+    title: 'Obras de misericordia — Parroquia San Jerónimo',
     description:
       'Comedor Parroquial y programas de preparación sacramental y catequesis de la Parroquia San Jerónimo.',
     image: `${SITE_URL}/imagenes/DSC_0640.jpg`,
@@ -90,7 +90,7 @@ export const SEO_ROUTES_DATA = {
     title: 'Comedor Parroquial — Parroquia San Jerónimo',
     description:
       'Obra social y servicio alimentario solidario de la Parroquia San Jerónimo para adultos mayores y familias vulnerables.',
-    image: `${SITE_URL}/imagenes/imagenes galeria/img051.jpg`,
+    image: `${SITE_URL}/imagenes/comedor/comedor-1.jpeg`,
   },
   '/servicios/asilo': {
     title: 'Asilo de Ancianos — Parroquia San Jerónimo',
@@ -100,7 +100,7 @@ export const SEO_ROUTES_DATA = {
     title: 'Preparación Sacramental y Catequesis — Parroquia San Jerónimo',
     description:
       'Horarios, inscripciones y requisitos de preparación para Primera Comunión, Confirmación y charlas pre-bautismales y pre-matrimoniales.',
-    image: `${SITE_URL}/imagenes/imagenes galeria/img074.jpg`,
+    image: `${SITE_URL}/imagenes/logo principal.png`,
   },
   '/galeria': {
     title: 'Galería Fotográfica y Patrimonio Sacro — Parroquia San Jerónimo',
@@ -112,19 +112,24 @@ export const SEO_ROUTES_DATA = {
     title: 'Festividades Religiosas y Solemnidades — Parroquia San Jerónimo',
     description:
       'Calendario litúrgico anual, Semana Santa, Corpus Christi y la Solemne Fiesta Patronal de San Jerónimo Doctor en el valle del Chumbao.',
-    image: `${SITE_URL}/imagenes/imagenes arqui/14.jpg`,
+    image: `${SITE_URL}/imagenes/patrimonio/altar-crucificado.webp`,
   },
   '/comunidad/grupos': {
     title: 'Grupos Parroquiales y Comunidades — Parroquia San Jerónimo',
     description:
       'Conoce e intégrate a la Pastoral Parroquial, Catequesis, Hermandades y Coros en la Parroquia San Jerónimo de Andahuaylas.',
-    image: `${SITE_URL}/imagenes/imagenes galeria/img053.jpg`,
+    image: `${SITE_URL}/imagenes/logo principal.png`,
   },
   '/comunidad/directorio': {
     title: 'Directorio Parroquial — Parroquia San Jerónimo',
     description:
       'Directorio de sacerdotes, colaboradores y servidores que apoyan en la labor pastoral de la Parroquia San Jerónimo de Andahuaylas.',
-    image: `${SITE_URL}/imagenes/imagenes galeria/img074.jpg`,
+    image: `${SITE_URL}/imagenes/parrocos/Parroco 2016-......jpg`,
+  },
+  '/comunidad/pueblos': {
+    title: 'Pueblos que atendemos — Parroquia San Jerónimo',
+    description: 'Comunidades y pueblos atendidos por la Parroquia San Jerónimo de Andahuaylas.',
+    image: `${SITE_URL}/imagenes/logo principal.png`,
   },
   '/grupos-parroquiales': {
     title: 'Grupos Parroquiales y Comunidades — Parroquia San Jerónimo',

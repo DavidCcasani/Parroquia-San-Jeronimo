@@ -4,7 +4,7 @@ import { HISTORIA_SUBROUTES, TRAMITES_SUBROUTES, PUBLICACIONES_SUBROUTES, SERVIC
 const grupos = [
   ['Historia', HISTORIA_SUBROUTES], ['Sacramentos', TRAMITES_SUBROUTES],
   ['Vida parroquial', [...PUBLICACIONES_SUBROUTES, {path:'/festividades', label:'Festividades'}, {path:'/galeria', label:'Galería'}]],
-  ['Servicios', SERVICIOS_SUBROUTES], ['Comunidad', COMUNIDAD_SUBROUTES],
+  ['Obras de misericordia', SERVICIOS_SUBROUTES], ['Comunidad', COMUNIDAD_SUBROUTES],
 ]
 
 export default function Footer({onNavigate}) {

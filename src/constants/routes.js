@@ -2,7 +2,7 @@ export const NAV_ROUTES = [
   { path: '/tramites', label: 'Trámites' },
   { path: '/historia', label: 'Historia' },
   { path: '/publicaciones', label: 'Publicaciones' },
-  { path: '/servicios', label: 'Servicios' },
+  { path: '/servicios', label: 'Obras de misericordia' },
   { path: '/galeria', label: 'Galería' },
   { path: '/festividades', label: 'Festividades' },
   { path: '/comunidad', label: 'Comunidad' },
@@ -25,14 +25,15 @@ export const PUBLICACIONES_SUBROUTES = [
 ]
 
 export const SERVICIOS_SUBROUTES = [
-  { id: 'asilo', path: '/servicios/asilo', label: 'Asilo de Ancianos' },
   { id: 'comedor', path: '/servicios/comedor', label: 'Comedor Parroquial' },
   { id: 'preparacion', path: '/servicios/preparacion', label: 'Preparación' },
+  { id: 'asilo', path: '/servicios/asilo', label: 'Asilo de Ancianos' },
 ]
 
 export const COMUNIDAD_SUBROUTES = [
   { id: 'directorio', path: '/comunidad/directorio', label: 'Directorio' },
   { id: 'grupos', path: '/comunidad/grupos', label: 'Grupos Parroquiales' },
+  { id: 'pueblos', path: '/comunidad/pueblos', label: 'Pueblos que atendemos' },
 ]
 
 export function normalizePath(p) {
@@ -80,6 +81,7 @@ export function normalizePath(p) {
   if (lower === '/comunidad/grupos' || lower === '/grupos-parroquiales') {
     return '/comunidad/grupos'
   }
+  if (lower === '/comunidad/pueblos') return lower
 
   return lower
 }
@@ -118,7 +120,7 @@ export function resolveRouteInfo(path) {
 
   if (lower.startsWith('/comunidad')) {
     const sub = lower.split('/')[2] || 'directorio'
-    const activeComunidad = sub === 'grupos' ? 'grupos' : 'directorio'
+    const activeComunidad = COMUNIDAD_SUBROUTES.find((route) => route.id === sub)?.id || 'directorio'
     return { baseRoute: '/comunidad', activeComunidad }
   }
 
