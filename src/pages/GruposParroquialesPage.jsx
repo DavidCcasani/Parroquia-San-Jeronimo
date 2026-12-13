@@ -75,12 +75,12 @@ const DIRECTORIO_PERSONAS = [
   { id: 'obispo', role: 'Obispo' },
   { id: 'parroco', name: 'P. Moisés Rojas Alcarraz', role: 'Párroco', photo: '/imagenes/parrocos/Parroco 2016-......jpg' },
   { id: 'vicario', role: 'Vicario' },
-  { id: 'comite-pastoral', role: 'Comité Pastoral Parroquial' },
-  { id: 'comite-economico', role: 'Comité de Asuntos Económicos' },
+  { id: 'comite-pastoral', role: 'Consejo Pastoral Parroquial' },
+  { id: 'comite-economico', role: 'Consejo de Asuntos Económicos' },
   { id: 'secretaria', role: 'Secretaría' },
   { id: 'sacristan', role: 'Sacristán' },
   { id: 'catequistas-rurales', role: 'Catequistas rurales' },
-  { id: 'imagen-institucional', role: 'Imagen institucional' },
+  { id: 'imagen-institucional', role: 'Coro' },
   { id: 'historiador', role: 'Historiador' },
 ]
 

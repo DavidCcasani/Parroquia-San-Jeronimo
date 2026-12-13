@@ -38,7 +38,7 @@ function MassSchedulesSection() {
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#5e1224] mb-0.5">
                   Jueves
                 </span>
-                <span className="text-2xl font-light text-slate-900">06:30 PM</span>
+                <span className="text-2xl font-light text-slate-900">05:30 PM</span>
                 <span className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#5e1224]">
                   Hora Santa • Templo
                 </span>
@@ -105,6 +105,50 @@ function MassSchedulesSection() {
           </div>
         </div>
       </div>
+
+      {/* Programación de Cursillo */}
+      <article className="mt-10 rounded-2xl border-2 border-[#c5a059]/40 bg-[#fdfaf3] p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div className="space-y-2 max-w-2xl">
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#c5a059]">
+            Formación y Encuentro Espiritual
+          </span>
+          <h3
+            style={{ fontFamily: "'Roboto Slab', serif" }}
+            className="text-xl sm:text-2xl font-bold text-[#5e1224]"
+          >
+            Programación de Cursillo
+          </h3>
+          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Nuestro Cursillo parroquial <strong className="text-[#5e1224]">se organiza cada tres meses</strong> como espacio de renovación de la fe y vida comunitaria. Consulta las próximas fechas e inscripciones en Secretaría Parroquial.
+          </p>
+        </div>
+
+        <div className="shrink-0 flex items-center gap-3 rounded-xl border border-[#c5a059]/40 bg-white px-5 py-4">
+          <svg
+            aria-hidden="true"
+            className="w-6 h-6 text-[#5e1224] shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#c5a059]">
+              Frecuencia
+            </p>
+            <p className="text-sm font-bold text-[#5e1224]">
+              Cada 3 meses
+            </p>
+          </div>
+        </div>
+      </article>
     </section>
   )
 }

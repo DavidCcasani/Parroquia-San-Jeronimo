@@ -3,7 +3,11 @@ import { useEffect, useState } from 'react'
 const images = [
   { file: 'fachada', alt: 'Fachada principal del templo de San Jerónimo' },
   { file: 'presbiterio', alt: 'Retablo dorado del presbiterio' },
-  { src: '/imagenes/imagenes historia/6.jpeg', alt: 'Fachada y atrio del templo de San Jerónimo' },
+  {
+    src: '/imagenes/espadana-hero.jpg',
+    alt: 'Torre espadaña y campanas de la Parroquia San Jerónimo',
+    positionClass: 'object-[center_35%]',
+  },
 ]
 
 function HeroCarousel() {
@@ -20,7 +24,7 @@ function HeroCarousel() {
       id="inicio"
       className="relative h-[85svh] min-h-96 sm:h-screen w-full overflow-hidden bg-black select-none"
     >
-      {images.map(({ file, src, alt }, index) => {
+      {images.map(({ file, src, alt, positionClass }, index) => {
         const isActive = index === currentIndex
         return (
           <div
@@ -33,7 +37,7 @@ function HeroCarousel() {
             <img
               src={src || '/imagenes/patrimonio/' + file + '.webp'}
               alt={alt}
-              className={`h-full w-full object-cover transition-transform duration-[6000ms] ease-out ${
+              className={`h-full w-full object-cover ${positionClass || 'object-center'} transition-transform duration-[6000ms] ease-out ${
                 isActive ? 'scale-105' : 'scale-100'
               }`}
             />

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { direccion, contactos, donaciones } from '../data/parroquia'
+import BibleIcon from './BibleIcon'
 
 const RADIO_STREAM_URL = 'https://dreamsiteradiocp6.com/proxy/rmperu?mp=/stream'
 
-function FloatingBubbles() {
+function FloatingBubbles({ onOpenBible }) {
   const [activePanel, setActivePanel] = useState(null) // 'donar' | 'contacto' | 'sugerencias' | null
   const [isPlaying, setIsPlaying] = useState(false)
   const [isLoadingAudio, setIsLoadingAudio] = useState(false)
@@ -381,14 +382,32 @@ function FloatingBubbles() {
             Contacto
           </span>
         </button>
+
+        {/* Botón Flotante: Biblia Virtual */}
+        <button
+          type="button"
+          onClick={() => {
+            setActivePanel(null)
+            onOpenBible?.()
+          }}
+          className="group flex items-center flex-row-reverse rounded-full p-0 shadow-xl hover:shadow-2xl transition-all duration-300 cursor-pointer bg-white text-[#5e1224]"
+          aria-label="Abrir Biblia Virtual"
+        >
+          <div className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200 bg-white">
+            <BibleIcon className="w-5 h-5 text-[#5e1224] transition-transform duration-300 group-hover:scale-110" strokeWidth={2} />
+          </div>
+          <span className="max-w-0 overflow-hidden sm:group-hover:max-w-xs sm:group-hover:pl-3.5 sm:group-hover:pr-1 text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all duration-300 text-[#5e1224]">
+            Biblia Virtual
+          </span>
+        </button>
       </div>
 
-      {/* 3. Botón Flotante: Radio María (Debajo de Contactos cuando está apagada; sube a la cabecera central cuando se reproduce) */}
+      {/* 3. Botón Flotante: Radio María (Debajo de Biblia Virtual cuando está apagada; sube a la cabecera central cuando se reproduce) */}
       <div
         className={`fixed z-40 select-none transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
           isPlaying || isLoadingAudio
             ? 'top-2.5 left-1/2 -translate-x-1/2 translate-y-0'
-            : 'bottom-[calc(.5rem+env(safe-area-inset-bottom))] right-[4.25rem] sm:bottom-auto sm:top-[calc(50%+5.25rem)] sm:right-6 sm:-translate-y-1/2'
+            : 'bottom-[calc(.5rem+env(safe-area-inset-bottom))] right-[4.25rem] sm:bottom-auto sm:top-[calc(50%+7rem)] sm:right-6 sm:-translate-y-1/2'
         }`}
       >
         <button
@@ -453,7 +472,7 @@ function FloatingBubbles() {
       {/* 4. Botón Flotante: Buzón de Sugerencias (Abajo de la Radio) */}
       <div
         ref={suggestionBtnRef}
-        className="fixed bottom-[calc(.5rem+env(safe-area-inset-bottom))] right-3 sm:bottom-auto sm:top-[calc(50%+8.75rem)] sm:right-6 sm:-translate-y-1/2 z-40 select-none"
+        className="fixed bottom-[calc(.5rem+env(safe-area-inset-bottom))] right-3 sm:bottom-auto sm:top-[calc(50%+10.5rem)] sm:right-6 sm:-translate-y-1/2 z-40 select-none"
       >
         <button
           type="button"

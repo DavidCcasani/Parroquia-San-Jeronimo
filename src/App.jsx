@@ -6,6 +6,7 @@ import HeroCarousel from './components/HeroCarousel'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import FloatingBubbles from './components/FloatingBubbles'
+import VirtualBibleModal from './components/VirtualBibleModal'
 import HomePage from './pages/HomePage'
 import TramitesPage from './pages/TramitesPage'
 import HistoriaPage from './pages/HistoriaPage'
@@ -33,6 +34,11 @@ function App() {
   const [currentPath, setCurrentPath] = useState(() =>
     normalizePath(window.location.pathname)
   )
+  const [bibleModal, setBibleModal] = useState({
+    isOpen: false,
+    bookId: 'PSA',
+    chapter: 23,
+  })
   const navRef = useRef(null)
   const routeSwapTimeoutRef = useRef(null)
   const curtainUpTimeoutRef = useRef(null)
@@ -138,6 +144,12 @@ function App() {
       window.scrollTo({ top: window.scrollY + navTop, behavior: 'smooth' })
     }
   }
+  const openBibleModal = ({ bookId = 'PSA', chapter = 23 } = {}) => {
+    setBibleModal({ isOpen: true, bookId, chapter })
+  }
+  const closeBibleModal = () => {
+    setBibleModal((prev) => ({ ...prev, isOpen: false }))
+  }
   const ActivePage = PAGE_COMPONENTS[routeInfo.baseRoute]
 
   return (
@@ -156,7 +168,7 @@ function App() {
       />
 
       {isHome ? (
-        <HomePage onNavigate={navigate} />
+        <HomePage onNavigate={navigate} onOpenBible={openBibleModal} />
       ) : ActivePage ? (
         <ActivePage
           onNavigate={navigate}
@@ -167,11 +179,19 @@ function App() {
           activeComunidad={routeInfo.activeComunidad}
         />
       ) : (
-        <HomePage onNavigate={navigate} />
+        <HomePage onNavigate={navigate} onOpenBible={openBibleModal} />
       )}
 
       <Footer onNavigate={navigate} />
-      <FloatingBubbles />
+      <FloatingBubbles onOpenBible={openBibleModal} />
+      {bibleModal.isOpen && (
+        <VirtualBibleModal
+          key={`${bibleModal.bookId}-${bibleModal.chapter}`}
+          onClose={closeBibleModal}
+          initialBookId={bibleModal.bookId}
+          initialChapter={bibleModal.chapter}
+        />
+      )}
     </div>
   )
 }
