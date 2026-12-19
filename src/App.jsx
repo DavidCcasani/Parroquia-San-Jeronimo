@@ -68,9 +68,10 @@ function App() {
 
     clearCurtainTimers()
     // 1. Baja el telón rápido sobre la vista actual
-    const dropMs = 500
-    const holdMs = 150
-    const liftMs = 800
+    const isCreationTarget = target === '/historia/creacion'
+    const dropMs = isCreationTarget ? 250 : 500
+    const holdMs = isCreationTarget ? 50 : 150
+    const liftMs = isCreationTarget ? 400 : 800
 
     setCurtainDuration(dropMs)
     setIsCurtainUp(false)
@@ -93,9 +94,10 @@ function App() {
     const onPopState = () => {
       const target = normalizePath(window.location.pathname)
       clearCurtainTimers()
-      const dropMs = 450
-      const holdMs = 150
-      const liftMs = 750
+      const isCreationTarget = target === '/historia/creacion'
+      const dropMs = isCreationTarget ? 250 : 450
+      const holdMs = isCreationTarget ? 50 : 150
+      const liftMs = isCreationTarget ? 400 : 750
 
       setCurtainDuration(dropMs)
       setIsCurtainUp(false)
@@ -115,10 +117,11 @@ function App() {
   }, [])
 
   useEffect(() => {
+    const isCreationPage = normalizePath(window.location.pathname) === '/historia/creacion'
     curtainUpTimeoutRef.current = setTimeout(() => {
-      setCurtainDuration(1000)
+      setCurtainDuration(isCreationPage ? 400 : 1000)
       setIsCurtainUp(true)
-    }, 1100)
+    }, isCreationPage ? 100 : 1100)
     return () => clearCurtainTimers()
   }, [])
 

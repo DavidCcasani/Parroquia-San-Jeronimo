@@ -20,7 +20,7 @@ export const HISTORIA_SUBROUTES = [
 ]
 
 export const PUBLICACIONES_SUBROUTES = [
-  { id: 'eventos', path: '/publicaciones/eventos', label: 'Eventos' },
+  { id: 'noticias', path: '/publicaciones/noticias', label: 'Noticias' },
   { id: 'audiovisuales', path: '/publicaciones/audiovisuales', label: 'Audiovisuales' },
 ]
 
@@ -58,7 +58,7 @@ export function normalizePath(p) {
   }
 
   if (lower === '/publicaciones' || lower === '/publicaciones/eventos') {
-    return '/publicaciones/eventos'
+    return '/publicaciones/noticias'
   }
   if (lower === '/publicaciones/audiovisuales' || lower === '/publicaciones/documentales') {
     return '/publicaciones/audiovisuales'
@@ -107,8 +107,8 @@ export function resolveRouteInfo(path) {
   }
 
   if (lower.startsWith('/publicaciones')) {
-    const sub = lower.split('/')[2] || 'eventos'
-    const activePublicacion = sub === 'audiovisuales' ? 'audiovisuales' : 'eventos'
+    const sub = lower.split('/')[2] || 'noticias'
+    const activePublicacion = sub === 'audiovisuales' ? 'audiovisuales' : 'noticias'
     return { baseRoute: '/publicaciones', activePublicacion }
   }
 

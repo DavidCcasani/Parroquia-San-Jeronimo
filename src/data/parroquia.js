@@ -5,7 +5,7 @@ export const contactos = [
 ]
 
 export const redes = [
-  { nombre: 'Facebook', url: 'https://www.facebook.com/profile.php?id=100063551710400' },
+  { nombre: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597727493590' },
 ]
 
 export const donaciones = {

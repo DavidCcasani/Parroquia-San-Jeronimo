@@ -2,7 +2,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
+import { dailyNewsCacheControl, getDailyNews } from './server/dailyNews.js'
+import { getLatestFacebookPost } from './server/facebookLatest.js'
 
 function extractPreviewFromNef(buf) {
   const order = buf.toString('ascii', 0, 2)
@@ -141,5 +143,51 @@ function nefImagesPlugin() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), nefImagesPlugin()],
+  plugins: [react(), tailwindcss(), nefImagesPlugin(), {
+    name: 'vite-daily-news-dev',
+    configureServer(server) {
+      const facebookEnv = loadEnv(server.config.mode, process.cwd(), 'FACEBOOK_')
+      server.middlewares.use('/api/noticias-diarias', async (req, res) => {
+        if (req.method !== 'GET') {
+          res.statusCode = 405
+          res.setHeader('Allow', 'GET')
+          return res.end(JSON.stringify({ error: 'Método no permitido' }))
+        }
+        try {
+          const news = await getDailyNews()
+          res.setHeader('Content-Type', 'application/json; charset=utf-8')
+          res.setHeader('Cache-Control', dailyNewsCacheControl(news))
+          res.end(JSON.stringify(news))
+        } catch (error) {
+          console.error('No se pudieron cargar las noticias:', error)
+          res.statusCode = 503
+          res.end(JSON.stringify({ error: 'Noticias no disponibles' }))
+        }
+      })
+      server.middlewares.use('/api/facebook-latest', async (req, res) => {
+        res.setHeader('Content-Type', 'application/json; charset=utf-8')
+        if (req.method !== 'GET') {
+          res.statusCode = 405
+          res.setHeader('Allow', 'GET')
+          return res.end(JSON.stringify({ error: 'Método no permitido' }))
+        }
+        try {
+          const post = await getLatestFacebookPost({
+            pageId: facebookEnv.FACEBOOK_PAGE_ID,
+            token: facebookEnv.FACEBOOK_PAGE_ACCESS_TOKEN,
+          })
+          if (!post) {
+            res.statusCode = 503
+            return res.end(JSON.stringify({ error: 'Facebook no está configurado' }))
+          }
+          res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300')
+          res.end(JSON.stringify({ post }))
+        } catch (error) {
+          console.error('No se pudo cargar Facebook:', error.message)
+          res.statusCode = 503
+          res.end(JSON.stringify({ error: 'Publicación no disponible' }))
+        }
+      })
+    },
+  }],
 })

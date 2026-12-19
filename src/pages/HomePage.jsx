@@ -1,14 +1,14 @@
 import MassSchedulesSection from '../components/home/MassSchedulesSection'
 import DailyVerseSection from '../components/home/DailyVerseSection'
-import FeaturedPostsSection from '../components/home/FeaturedPostsSection'
+import DailyNewsSection from '../components/home/DailyNewsSection'
 import LocationContactSection from '../components/home/LocationContactSection'
 
-function HomePage({ onNavigate, onOpenBible }) {
+function HomePage({ onOpenBible }) {
   return (
     <main className="w-full bg-white text-slate-800 flex-1">
       <MassSchedulesSection />
       <DailyVerseSection onOpenBible={onOpenBible} />
-      <FeaturedPostsSection onNavigate={onNavigate} />
+      <DailyNewsSection />
       <LocationContactSection />
     </main>
   )

@@ -63,15 +63,15 @@ export const SEO_ROUTES_DATA = {
     image: `${SITE_URL}/imagenes/imagenes galeria/img074.jpg`,
   },
   '/publicaciones': {
-    title: 'Publicaciones y Cartelera Pastoral — Parroquia San Jerónimo',
+    title: 'Publicaciones y Noticias Católicas — Parroquia San Jerónimo',
     description:
-      'Gaceta parroquial, noticias comunitarias, cronogramas de fe y comunicados oficiales de la Parroquia San Jerónimo de Andahuaylas.',
+      'Noticias diarias de ACI Prensa y Vatican News, y publicaciones audiovisuales de la Parroquia San Jerónimo de Andahuaylas.',
     image: `${SITE_URL}/imagenes/imagenes arqui/14.jpg`,
   },
-  '/publicaciones/eventos': {
-    title: 'Cartelera de Eventos Parroquiales — Parroquia San Jerónimo',
+  '/publicaciones/noticias': {
+    title: 'Noticias Católicas de Hoy — Parroquia San Jerónimo',
     description:
-      'Cronograma actualizado de fiestas patronales, jornadas eucarísticas, retiros juveniles y campañas solidarias en San Jerónimo, Andahuaylas.',
+      'Una noticia diaria de ACI Prensa y otra de Vatican News, con enlaces a sus artículos originales.',
     image: `${SITE_URL}/imagenes/imagenes arqui/14.jpg`,
   },
   '/publicaciones/audiovisuales': {

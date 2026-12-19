@@ -9,6 +9,7 @@ const PageFlip =
 
 const DEFAULT_AUDIO_VOLUME = 0.5
 const AUTO_PLAY_INTERVAL_MS = 6500
+const bookPreview = (src) => `/imagenes/imagenes historia/book/${src.split('/').pop().replace(/\.[^.]+$/, '.jpg')}`
 
 // Contenido íntegro de la Reseña Histórica (Julio César Samanez Moreno)
 // intercalado con las imágenes de /imagenes/imagenes historia en estricto orden ascendente (1 -> 12).
@@ -273,7 +274,7 @@ function MobileBook({ onSelectImage }) {
         {page.type === 'text' ? <p className="font-serif text-lg leading-relaxed">{page.text}</p> : (
           <figure>
             <button type="button" onClick={() => onSelectImage(page)} aria-label={'Ampliar: ' + page.title}>
-              <img src={page.src} alt={page.title} className="w-full rounded" />
+              <img src={bookPreview(page.src)} alt={page.title} decoding="async" className="w-full rounded" />
             </button>
             <figcaption className="mt-3 text-sm">{page.caption}</figcaption>
           </figure>
@@ -471,42 +472,12 @@ function DesktopBook({ onSelectImage }) {
     return () => clearInterval(interval)
   }, [isAutoPlaying])
 
-  // 3. Control del Audio Sacro (Hanaqpachap Kusikuynin)
+  // 3. Preparar el audio sin descargarlo hasta que el visitante lo reproduzca.
   useEffect(() => {
     const audio = audioRef.current
     if (!audio) return
-
     audio.volume = DEFAULT_AUDIO_VOLUME
-
-    const tryPlay = () => {
-      audio
-        .play()
-        .then(() => setIsPlayingAudio(true))
-        .catch(() => setIsPlayingAudio(false))
-    }
-
-    tryPlay()
-
-    const unlockOnInteraction = () => {
-      if (audio.paused) {
-        audio
-          .play()
-          .then(() => setIsPlayingAudio(true))
-          .catch(() => {})
-      }
-      window.removeEventListener('click', unlockOnInteraction)
-      window.removeEventListener('scroll', unlockOnInteraction)
-      window.removeEventListener('keydown', unlockOnInteraction)
-    }
-
-    window.addEventListener('click', unlockOnInteraction, { once: true })
-    window.addEventListener('scroll', unlockOnInteraction, { once: true })
-    window.addEventListener('keydown', unlockOnInteraction, { once: true })
-
     return () => {
-      window.removeEventListener('click', unlockOnInteraction)
-      window.removeEventListener('scroll', unlockOnInteraction)
-      window.removeEventListener('keydown', unlockOnInteraction)
       audio.pause()
       audio.currentTime = 0
     }
@@ -568,7 +539,7 @@ function DesktopBook({ onSelectImage }) {
 
   return (
     <div className="w-full flex flex-col items-center">
-      <audio ref={audioRef} src="/audio/historia.mp3" loop preload="auto" />
+      <audio ref={audioRef} src="/audio/historia.mp3" loop preload="none" />
 
       {/* BARRA SUPERIOR: Reproductor integrado de Ambiente Sacro */}
       <div className="w-full max-w-4xl mb-6 px-4 py-3.5 rounded-2xl bg-gradient-to-r from-[#5e1224] via-[#480d1b] to-[#5e1224] border-2 border-[#c5a059] shadow-xl text-white flex flex-col sm:flex-row items-center justify-between gap-3 select-none">
@@ -634,7 +605,7 @@ function DesktopBook({ onSelectImage }) {
                   <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
                   <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
                 </svg>
-                <span>Sonando</span>
+                <span>{isPlayingAudio ? 'Sonando' : 'En pausa'}</span>
               </>
             )}
           </button>
@@ -858,8 +829,10 @@ function DesktopBook({ onSelectImage }) {
                     className="relative flex-1 min-h-0 w-full flex items-center justify-center cursor-pointer group"
                   >
                     <img
-                      src={page.src}
+                      src={bookPreview(page.src)}
                       alt={page.title}
+                      loading="lazy"
+                      decoding="async"
                       className="max-w-full max-h-full w-auto h-auto object-contain rounded-lg border-2 border-[#c5a059]/70 shadow-md group-hover:scale-[1.015] transition-transform duration-300 block"
                     />
                     <span className="absolute bottom-2 right-2 px-2.5 py-1 rounded-md bg-black/70 text-white text-[10px] font-sans inline-flex items-center gap-1 shadow">
