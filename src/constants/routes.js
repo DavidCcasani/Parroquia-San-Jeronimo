@@ -1,11 +1,16 @@
 export const NAV_ROUTES = [
-  { path: '/tramites', label: 'Trámites' },
+  { path: '/recursos', label: 'Recursos' },
   { path: '/historia', label: 'Historia' },
   { path: '/publicaciones', label: 'Publicaciones' },
   { path: '/servicios', label: 'Obras de misericordia' },
   { path: '/galeria', label: 'Galería' },
   { path: '/festividades', label: 'Festividades' },
   { path: '/comunidad', label: 'Comunidad' },
+]
+
+export const RECURSOS_LINKS = [
+  { label: 'Documentos', href: 'https://drive.google.com/drive/folders/1MAUcgYhKoy4g2BdMuUlbj87O49LBROf4' },
+  { label: 'Materiales', href: 'https://drive.google.com/drive/folders/13TV0OelQANDq5tIl2FgVgxtnQokQTGoc' },
 ]
 
 export const TRAMITES_SUBROUTES = [
