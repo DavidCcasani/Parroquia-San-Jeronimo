@@ -2,11 +2,20 @@ import { useState, useRef, useEffect } from 'react'
 import {
   NAV_ROUTES,
   HISTORIA_SUBROUTES,
-  TRAMITES_SUBROUTES,
+  RECURSOS_LINKS,
   PUBLICACIONES_SUBROUTES,
   SERVICIOS_SUBROUTES,
   COMUNIDAD_SUBROUTES,
 } from '../constants/routes'
+
+function ResourceLink({ resource, className, onClick }) {
+  return (
+    <a href={resource.href} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick}>
+      {resource.label} <span aria-hidden="true">↗</span>
+      <span className="sr-only"> (Google Drive, se abre en otra pestaña)</span>
+    </a>
+  )
+}
 
 function Navbar({
   navRef,
@@ -18,17 +27,17 @@ function Navbar({
 }) {
   const mobileMenu = useRef(null)
   const mobileGroups = {
-    '/historia': HISTORIA_SUBROUTES, '/tramites': TRAMITES_SUBROUTES,
+    '/historia': HISTORIA_SUBROUTES, '/recursos': RECURSOS_LINKS,
     '/publicaciones': PUBLICACIONES_SUBROUTES, '/servicios': SERVICIOS_SUBROUTES,
     '/comunidad': COMUNIDAD_SUBROUTES,
   }
   const [historiaOpen, setHistoriaOpen] = useState(false)
-  const [tramitesOpen, setTramitesOpen] = useState(false)
+  const [recursosOpen, setRecursosOpen] = useState(false)
   const [publicacionesOpen, setPublicacionesOpen] = useState(false)
   const [serviciosOpen, setServiciosOpen] = useState(false)
   const [comunidadOpen, setComunidadOpen] = useState(false)
   const historiaDropdownRef = useRef(null)
-  const tramitesDropdownRef = useRef(null)
+  const recursosDropdownRef = useRef(null)
   const publicacionesDropdownRef = useRef(null)
   const serviciosDropdownRef = useRef(null)
   const comunidadDropdownRef = useRef(null)
@@ -45,10 +54,10 @@ function Navbar({
         setHistoriaOpen(false)
       }
       if (
-        tramitesDropdownRef.current &&
-        !tramitesDropdownRef.current.contains(e.target)
+        recursosDropdownRef.current &&
+        !recursosDropdownRef.current.contains(e.target)
       ) {
-        setTramitesOpen(false)
+        setRecursosOpen(false)
       }
       if (
         publicacionesDropdownRef.current &&
@@ -105,7 +114,10 @@ function Navbar({
           <summary className="cursor-pointer rounded-lg bg-[#5e1224] px-4 py-3 text-sm font-semibold text-white">Menú</summary>
           <div className="absolute inset-x-0 top-full max-h-[65dvh] overflow-y-auto border-b border-[#c5a059] bg-white px-5 py-2 text-slate-900 shadow-lg">
             {NAV_ROUTES.map(({path, label}) => {
-              const link = (route) => (
+              const link = (route) => route.href ? (
+                <ResourceLink key={route.href} resource={route} className="block py-3 text-sm"
+                  onClick={() => { mobileMenu.current.open = false }} />
+              ) : (
                 <a key={route.path} href={route.path} aria-current={lowerPath === route.path ? 'page' : undefined}
                   className="block py-3 text-sm aria-[current=page]:font-bold"
                   onClick={(event) => { mobileMenu.current.open = false; onNavigate(event, route.path) }}>
@@ -139,7 +151,7 @@ function Navbar({
                     onClick={(e) => {
                       e.stopPropagation()
                       onOpenSubmenu()
-                      setTramitesOpen(false)
+                      setRecursosOpen(false)
                       setPublicacionesOpen(false)
                       setServiciosOpen(false)
                       setComunidadOpen(false)
@@ -201,15 +213,16 @@ function Navbar({
               )
             }
 
-            if (route.path === '/tramites') {
+            if (route.path === '/recursos') {
               return (
                 <li
                   key={route.path}
-                  ref={tramitesDropdownRef}
+                  ref={recursosDropdownRef}
                   className="relative"
                 >
                   <button
                     type="button"
+                    aria-expanded={recursosOpen}
                     onClick={(e) => {
                       e.stopPropagation()
                       onOpenSubmenu()
@@ -217,7 +230,7 @@ function Navbar({
                       setPublicacionesOpen(false)
                       setServiciosOpen(false)
                       setComunidadOpen(false)
-                      setTramitesOpen((prev) => !prev)
+                      setRecursosOpen((prev) => !prev)
                     }}
                     className={`transition-colors pb-1 whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer font-semibold uppercase tracking-wider ${
                       isActiveRoute
@@ -230,7 +243,7 @@ function Navbar({
                     <span>{route.label}</span>
                     <svg
                       className={`w-3 h-3 transition-transform duration-200 ${
-                        tramitesOpen ? 'rotate-180' : ''
+                        recursosOpen ? 'rotate-180' : ''
                       }`}
                       viewBox="0 0 12 8"
                       fill="none"
@@ -242,33 +255,16 @@ function Navbar({
                     </svg>
                   </button>
 
-                  {/* Menú Desplegable con las sub-rutas de Trámites */}
-                  {tramitesOpen && (
+                  {recursosOpen && (
                     <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-64 bg-white rounded-xl shadow-2xl border-2 border-[#c5a059] py-2 z-50 text-slate-800 animate-in fade-in zoom-in-95 duration-150">
-                      {TRAMITES_SUBROUTES.map((opt) => {
-                        const isSubActive =
-                          lowerPath === opt.path.toLowerCase()
-                        return (
-                          <a
-                            key={opt.id}
-                            href={opt.path}
-                            onClick={(e) => {
-                              e.stopPropagation()
-                              setTramitesOpen(false)
-                              onNavigate(e, opt.path)
-                            }}
-                            className={`w-full text-left px-5 py-2.5 transition-colors block text-xs font-semibold uppercase tracking-wider cursor-pointer ${
-                              isSubActive
-                                ? 'bg-[#5e1224] text-[#c5a059]'
-                                : 'hover:bg-[#5e1224]/10 hover:text-[#5e1224]'
-                            }`}
-                          >
-                            <span className="whitespace-nowrap">
-                              {opt.label}
-                            </span>
-                          </a>
-                        )
-                      })}
+                      {RECURSOS_LINKS.map((resource) => (
+                        <ResourceLink
+                          key={resource.href}
+                          resource={resource}
+                          onClick={() => setRecursosOpen(false)}
+                          className="block px-5 py-3 text-xs font-semibold uppercase tracking-wider hover:bg-[#5e1224]/10 hover:text-[#5e1224]"
+                        />
+                      ))}
                     </div>
                   )}
                 </li>
@@ -288,7 +284,7 @@ function Navbar({
                       e.stopPropagation()
                       onOpenSubmenu()
                       setHistoriaOpen(false)
-                      setTramitesOpen(false)
+                      setRecursosOpen(false)
                       setServiciosOpen(false)
                       setComunidadOpen(false)
                       setPublicacionesOpen((prev) => !prev)
@@ -362,7 +358,7 @@ function Navbar({
                       e.stopPropagation()
                       onOpenSubmenu()
                       setHistoriaOpen(false)
-                      setTramitesOpen(false)
+                      setRecursosOpen(false)
                       setPublicacionesOpen(false)
                       setComunidadOpen(false)
                       setServiciosOpen((prev) => !prev)
@@ -436,7 +432,7 @@ function Navbar({
                       e.stopPropagation()
                       onOpenSubmenu()
                       setHistoriaOpen(false)
-                      setTramitesOpen(false)
+                      setRecursosOpen(false)
                       setPublicacionesOpen(false)
                       setServiciosOpen(false)
                       setComunidadOpen((prev) => !prev)
