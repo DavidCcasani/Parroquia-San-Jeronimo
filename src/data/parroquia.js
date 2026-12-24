@@ -10,6 +10,15 @@ export const redes = [
 
 export const donaciones = {
   demostracion: true,
+  motivos: [
+    'Donación general',
+    'Mantenimiento del templo',
+    'Comedor parroquial',
+    'Asilo de ancianos',
+    'Obras de misericordia',
+    'Actividades pastorales',
+    'Otros',
+  ],
   titular: 'Parroquia de Ejemplo',
   qr: '/imagenes/donaciones/qr-demostracion.svg',
   medios: [
