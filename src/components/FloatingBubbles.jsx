@@ -146,6 +146,26 @@ function FloatingBubbles({ onOpenBible }) {
                     </p>
                   )}
 
+                  <div>
+                    <label htmlFor="motivo-donacion" className="block text-sm font-semibold text-[#5e1224]">
+                      Motivo de donación
+                    </label>
+                    <select
+                      id="motivo-donacion"
+                      defaultValue=""
+                      aria-describedby="ayuda-donacion"
+                      className="mt-2 w-full rounded-xl border border-[#c5a059] bg-white px-3 py-3 text-base text-slate-800 focus:outline-2 focus:outline-[#5e1224]"
+                    >
+                      <option value="">Selecciona un motivo (opcional)</option>
+                      {donaciones.motivos.map((motivo) => (
+                        <option key={motivo} value={motivo}>{motivo}</option>
+                      ))}
+                    </select>
+                    <p id="ayuda-donacion" className="mt-2 text-xs text-slate-600">
+                      Tu selección no se guarda ni cambia los medios de pago.
+                    </p>
+                  </div>
+
                   <div className="rounded-2xl border border-[#c5a059]/35 bg-gradient-to-b from-[#faf6ed] to-white p-4 text-center shadow-sm">
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8a6530]">Escanea para donar</p>
                     <p className="mt-1 text-xs text-slate-500">Yape / Plin</p>
