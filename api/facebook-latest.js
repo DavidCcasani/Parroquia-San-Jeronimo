@@ -1,4 +1,4 @@
-import { getLatestFacebookPost } from '../server/facebookLatest.js'
+import { readFacebookFeed } from '../server/facebookLatest.js'
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -7,10 +7,10 @@ export default async function handler(req, res) {
   }
 
   try {
-    const post = await getLatestFacebookPost()
-    if (!post) return res.status(503).json({ error: 'Facebook no está configurado' })
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300')
-    return res.status(200).json({ post })
+    const feed = await readFacebookFeed()
+    if (!feed) return res.status(503).json({ error: 'Facebook no está configurado' })
+    res.setHeader('Cache-Control', 'no-store')
+    return res.status(200).json(feed)
   } catch (error) {
     console.error('No se pudo cargar Facebook:', error.message)
     return res.status(503).json({ error: 'Publicación no disponible' })
