@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 import { dailyNewsCacheControl, getDailyNews } from './server/dailyNews.js'
-import { getLatestFacebookPost } from './server/facebookLatest.js'
+import { readFacebookFeed } from './server/facebookLatest.js'
 
 function extractPreviewFromNef(buf) {
   const order = buf.toString('ascii', 0, 2)
@@ -143,6 +143,10 @@ function nefImagesPlugin() {
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Expose only the deployment stage, never the Facebook access token.
+  define: {
+    'import.meta.env.VITE_VERCEL_ENV': JSON.stringify(process.env.VERCEL_ENV || process.env.VITE_VERCEL_ENV || ''),
+  },
   plugins: [react(), tailwindcss(), nefImagesPlugin(), {
     name: 'vite-daily-news-dev',
     configureServer(server) {
@@ -172,16 +176,13 @@ export default defineConfig({
           return res.end(JSON.stringify({ error: 'Método no permitido' }))
         }
         try {
-          const post = await getLatestFacebookPost({
-            pageId: facebookEnv.FACEBOOK_PAGE_ID,
-            token: facebookEnv.FACEBOOK_PAGE_ACCESS_TOKEN,
-          })
-          if (!post) {
+          const feed = await readFacebookFeed(facebookEnv)
+          if (!feed) {
             res.statusCode = 503
             return res.end(JSON.stringify({ error: 'Facebook no está configurado' }))
           }
-          res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300')
-          res.end(JSON.stringify({ post }))
+          res.setHeader('Cache-Control', 'no-store')
+          res.end(JSON.stringify(feed))
         } catch (error) {
           console.error('No se pudo cargar Facebook:', error.message)
           res.statusCode = 503
