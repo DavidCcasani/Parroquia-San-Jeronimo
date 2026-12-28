@@ -7,11 +7,15 @@ let cachedKey = null
 export function pickLatestFacebookPost(data) {
   const posts = Array.isArray(data?.data) ? data.data : []
   const post = posts
-    .filter((item) => item?.id && item?.created_time)
+    .filter((item) => /^\d+(?:_\d+)?$/.test(item?.id) && Number.isFinite(Date.parse(item?.created_time)))
     .sort((a, b) => Date.parse(b.created_time) - Date.parse(a.created_time))[0]
 
   if (!post) return null
-  const permalink = post.permalink_url || `https://www.facebook.com/${post.id}`
+  let permalink = `https://www.facebook.com/${post.id}`
+  if (URL.canParse(post.permalink_url)) {
+    const link = new URL(post.permalink_url)
+    if (link.protocol === 'https:' && /(^|\.)facebook\.com$/.test(link.hostname)) permalink = link.href
+  }
   let image = null
   try {
     const url = new URL(post.full_picture)
@@ -29,11 +33,19 @@ export function pickLatestFacebookPost(data) {
   }
 }
 
-export async function getLatestFacebookPost({
-  token = process.env.FACEBOOK_PAGE_ACCESS_TOKEN,
-  pageId = process.env.FACEBOOK_PAGE_ID || '61597727493590',
-} = {}) {
-  if (!token) return null
+// Preview and local development never read the production credentials.
+export async function readFacebookFeed(env = process.env) {
+  const preview = env.VERCEL_ENV !== 'production'
+  const prefix = preview ? 'FACEBOOK_TEST_' : 'FACEBOOK_'
+  const pageId = env[prefix + 'PAGE_ID']?.trim()
+  const token = env[prefix + 'PAGE_ACCESS_TOKEN']?.trim()
+  if (!token || !/^\d+$/.test(pageId)) return null
+  const post = await getLatestFacebookPost({ pageId, token })
+  return { post: post && { ...post, preview } }
+}
+
+export async function getLatestFacebookPost({ pageId, token } = {}) {
+  if (!pageId || !token) return null
   const cacheKey = `${pageId}:${token}`
   if (Date.now() < cacheUntil && cacheKey === cachedKey) return cachedPost
 
@@ -53,7 +65,7 @@ export async function getLatestFacebookPost({
   }
 
   const post = pickLatestFacebookPost(await response.json())
-  if (!post) throw new Error('Meta Graph API: sin publicaciones visibles')
+  if (!post) return null
   cachedPost = post
   cachedKey = cacheKey
   cacheUntil = Date.now() + 5 * 60 * 1000
