@@ -143,6 +143,10 @@ function nefImagesPlugin() {
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Expose only the deployment stage, never the Facebook access token.
+  define: {
+    'import.meta.env.VITE_VERCEL_ENV': JSON.stringify(process.env.VERCEL_ENV || process.env.VITE_VERCEL_ENV || ''),
+  },
   plugins: [react(), tailwindcss(), nefImagesPlugin(), {
     name: 'vite-daily-news-dev',
     configureServer(server) {
