@@ -9,21 +9,7 @@ export const redes = [
 ]
 
 export const donaciones = {
-  demostracion: true,
-  motivos: [
-    'Donación general',
-    'Mantenimiento del templo',
-    'Comedor parroquial',
-    'Asilo de ancianos',
-    'Obras de misericordia',
-    'Actividades pastorales',
-    'Otros',
-  ],
-  titular: 'Parroquia de Ejemplo',
-  qr: '/imagenes/donaciones/qr-demostracion.svg',
-  medios: [
-    { nombre: 'Yape / Plin', valor: '900 XXX XXX' },
-    { nombre: 'Cuenta en soles', valor: 'XXX-XXXXXXX-X-XX' },
-    { nombre: 'CCI', valor: 'XXX-XXX-XXXXXXXXXXXX-XX' },
-  ],
+  titular: 'Parroquia de San Jerónimo',
+  banco: 'Banco de Crédito del Perú (BCP)',
+  cuenta: '205-21503875-0-71',
 }

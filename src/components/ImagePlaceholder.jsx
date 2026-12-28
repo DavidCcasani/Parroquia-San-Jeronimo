@@ -1,7 +1,11 @@
 export default function ImagePlaceholder({ className = '' }) {
   return (
-    <div className={`flex items-center justify-center bg-slate-100 text-slate-500 ${className}`} role="img" aria-label="Falta imagen">
-      <span className="text-sm font-semibold">Falta imagen</span>
+    <div className={`relative bg-[#faf6ed] ${className}`} role="img" aria-label="Fotografía pendiente">
+      <span
+        aria-hidden="true"
+        className="absolute inset-[12%] bg-[#a07a3a]/30"
+        style={{ mask: 'url("/imagenes/logo principal.png") center / contain no-repeat' }}
+      />
     </div>
   )
 }

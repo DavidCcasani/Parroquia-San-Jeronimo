@@ -129,98 +129,38 @@ function FloatingBubbles({ onOpenBible }) {
             <section>
               <header className="flex items-start justify-between gap-3 border-b border-[#c5a059]/25 pb-4">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#a07a3a]">Parroquia San Jerónimo</p>
-                  <h2 className="mt-1 font-serif text-[1.7rem] leading-none text-[#5e1224]">{activePanel === 'donar' ? 'Ofrendas parroquiales' : 'Despacho parroquial'}</h2>
-                  {activePanel === 'donar' && (
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">Tu apoyo sostiene la vida pastoral y el servicio a la comunidad.</p>
+                  {activePanel === 'contacto' && (
+                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#a07a3a]">Parroquia San Jerónimo</p>
                   )}
+                  <h2 className="mt-1 font-serif text-[1.7rem] leading-none text-[#5e1224]">{activePanel === 'donar' ? 'Ofrendas parroquiales' : 'Despacho parroquial'}</h2>
                 </div>
                 <button type="button" onClick={() => setActivePanel(null)} aria-label="Cerrar panel" className="shrink-0 min-h-10 min-w-10 rounded-full border border-[#c5a059]/40 bg-white text-[#5e1224] hover:bg-[#faf3e6] transition-colors">✕</button>
               </header>
               {activePanel === 'donar' ? (
-                <div className="mt-4 space-y-4">
-                  {donaciones.demostracion && (
-                    <p className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2.5 text-[11px] leading-relaxed text-amber-900">
-                      <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-200 text-[10px] font-bold text-amber-900">i</span>
-                      <span><strong>Modo demostración.</strong> Datos ficticios, no realizar transferencias.</span>
-                    </p>
-                  )}
-
-                  <div>
-                    <label htmlFor="motivo-donacion" className="block text-sm font-semibold text-[#5e1224]">
-                      Motivo de donación
-                    </label>
-                    <select
-                      id="motivo-donacion"
-                      defaultValue=""
-                      aria-describedby="ayuda-donacion"
-                      className="mt-2 w-full rounded-xl border border-[#c5a059] bg-white px-3 py-3 text-base text-slate-800 focus:outline-2 focus:outline-[#5e1224]"
-                    >
-                      <option value="">Selecciona un motivo (opcional)</option>
-                      {donaciones.motivos.map((motivo) => (
-                        <option key={motivo} value={motivo}>{motivo}</option>
-                      ))}
-                    </select>
-                    <p id="ayuda-donacion" className="mt-2 text-xs text-slate-600">
-                      Tu selección no se guarda ni cambia los medios de pago.
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl border border-[#c5a059]/35 bg-gradient-to-b from-[#faf6ed] to-white p-4 text-center shadow-sm">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8a6530]">Escanea para donar</p>
-                    <p className="mt-1 text-xs text-slate-500">Yape / Plin</p>
-                    {donaciones.qr ? (
-                      <div className="mx-auto mt-3 inline-block rounded-2xl border border-[#e8dcc3] bg-white p-3 shadow-inner">
-                        <img className="mx-auto w-44 h-44 sm:w-48 sm:h-48 object-contain" src={donaciones.qr} alt={donaciones.demostracion ? 'QR de demostración, sin destino de pago real' : 'QR de donaciones de la parroquia San Jerónimo'} />
-                      </div>
-                    ) : (
-                      <div className="mx-auto mt-3 flex h-44 w-44 items-center justify-center rounded-2xl border border-dashed border-[#d8c9a3] bg-white/70 px-4 text-xs text-slate-500">QR disponible próximamente</div>
-                    )}
-                    {donaciones.titular && (
-                      <div className="mt-3">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Titular</p>
-                        <p className="mt-0.5 font-serif text-lg text-[#5e1224]">{donaciones.titular}</p>
-                      </div>
-                    )}
-                  </div>
-
-                  {donaciones.medios && donaciones.medios.length > 0 && (
-                    <div>
-                      <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8a6530]">Datos para transferir</p>
-                      <div className="space-y-2.5">
-                        {donaciones.medios.map((m) => (
-                          <div key={m.nombre} className="flex items-center justify-between gap-3 rounded-xl border border-[#eadfca] bg-white px-3.5 py-3">
-                            <div className="min-w-0">
-                              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">{m.nombre}</p>
-                              <p className="mt-0.5 break-all font-medium text-slate-800">{m.valor}</p>
-                            </div>
-                            {!donaciones.demostracion && (
-                              <button
-                                type="button"
-                                className="shrink-0 rounded-full border border-[#c5a059]/50 bg-[#faf6ed] px-3 py-1.5 text-[11px] font-semibold text-[#5e1224] hover:bg-[#f3ead6] transition-colors"
-                                onClick={() => handleCopy(m.valor, m.nombre)}
-                              >
-                                {copiedField === m.nombre ? 'Copiado' : 'Copiar'}
-                              </button>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {!donaciones.qr && (!donaciones.medios || !donaciones.medios.length) && (
-                    <p className="rounded-xl bg-[#faf6ed] p-4 text-sm text-slate-700">Para hacer una ofrenda, consulta directamente en el despacho parroquial.</p>
-                  )}
-
-                  <p className="text-center text-[11px] leading-relaxed text-slate-500">También puedes dejar tu ofrenda en el despacho parroquial.</p>
+                <div className="mt-4 text-center">
+                  <h3 className="text-sm font-semibold text-[#5e1224]">{donaciones.banco}</h3>
+                  <dl>
+                    <dt className="mt-4 text-xs font-semibold uppercase tracking-wider text-slate-600">Titular</dt>
+                    <dd className="mt-1 text-lg text-[#5e1224]">{donaciones.titular}</dd>
+                    <dt className="mt-4 text-xs font-semibold uppercase tracking-wider text-slate-600">Cuenta de ahorros en soles</dt>
+                    <dd className="mt-1 select-all whitespace-nowrap text-lg font-bold tabular-nums text-[#5e1224]">{donaciones.cuenta}</dd>
+                  </dl>
+                  <button
+                    type="button"
+                    className="mt-3 cursor-pointer rounded-full bg-[#5e1224] px-5 py-2 text-sm font-semibold text-white hover:bg-[#480d1b]"
+                    onClick={() => handleCopy(donaciones.cuenta.replaceAll('-', ''), 'cuenta')}
+                  >
+                    {copiedField === 'cuenta' ? 'Número copiado' : 'Copiar número de cuenta'}
+                  </button>
                 </div>
               ) : contactos.map(c => <div key={c.nombre} className="my-4">
                 <h3 className="font-semibold">{c.nombre}</h3>
                 <a className="mr-4 inline-block py-2 underline" href={'tel:' + c.telefono.replace(/s/g, '')}>{c.telefono}</a>
                 {c.whatsapp && <a className="inline-block py-2 underline" href={'https://wa.me/' + c.whatsapp.replace(/D/g, '')}>WhatsApp</a>}
               </div>)}
-              <address className="mt-4 rounded-xl bg-[#faf6ed] border border-[#eadfca] p-4 text-sm not-italic text-slate-700">{direccion}</address>
+              {activePanel === 'contacto' && (
+                <address className="mt-4 rounded-xl bg-[#faf6ed] border border-[#eadfca] p-4 text-sm not-italic text-slate-700">{direccion}</address>
+              )}
             </section>
           )}
 {/* Panel de Buzón de Sugerencias */}

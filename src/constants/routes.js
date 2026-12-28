@@ -9,8 +9,10 @@ export const NAV_ROUTES = [
 ]
 
 export const RECURSOS_LINKS = [
+  { label: 'Trámites', path: '/tramites' },
   { label: 'Documentos', href: 'https://drive.google.com/drive/folders/1MAUcgYhKoy4g2BdMuUlbj87O49LBROf4' },
   { label: 'Materiales', href: 'https://drive.google.com/drive/folders/13TV0OelQANDq5tIl2FgVgxtnQokQTGoc' },
+  { label: 'YOUCAT', href: 'https://youcat.org/es/' },
 ]
 
 export const TRAMITES_SUBROUTES = [

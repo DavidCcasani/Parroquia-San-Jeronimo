@@ -8,7 +8,14 @@ const FESTIVIDADES_ANUALES = [
     day: '06',
     month: 'ENERO',
     title: 'Bajada de Reyes',
-    photo: '/imagenes/imagenes galeria/img121.jpg',
+    photo: '/imagenes/festividades/bajada-de-reyes.jpg',
+    photoAlt: 'Tríptico de la adoración de los Reyes Magos',
+    credit: {
+      caption: 'Adoración de los Reyes Magos, siglo XVI',
+      author: 'Anónimo',
+      source: 'https://commons.wikimedia.org/wiki/File:Adoraci%C3%B3n_de_los_Reyes_Magos_El_Prado_P002217.jpg',
+      license: 'Dominio público',
+    },
     desc: 'Tradicional adoración al Niño Jesús de Reyes con la participación de familias, cuadrillas y danzantes de la comunidad jeronimiana que acompañan la procesión y la Santa Misa.',
     schedule: [
       {
@@ -34,7 +41,15 @@ const FESTIVIDADES_ANUALES = [
     day: '25',
     month: 'ENERO',
     title: 'Festividad del Niño Jesús de Praga',
-    photo: '/imagenes/imagenes galeria/img074.jpg',
+    photo: '/imagenes/festividades/nino-jesus-de-praga.jpg',
+    photoAlt: 'Imagen original del Niño Jesús de Praga con manto rojo',
+    credit: {
+      caption: 'Niño Jesús de Praga, República Checa',
+      author: 'Fotobanka ČTK, René Fluger',
+      source: 'https://commons.wikimedia.org/wiki/File:Child_Jesus_of_Prague_(original_statue)_(crop).jpg',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    },
     desc: 'Veneración y fiesta devocional en honor a la milagrosa imagen del Niño Jesús de Praga conservada en el interior de nuestro templo colonial, congregando a niños, familias y devotos.',
     schedule: [
       {
@@ -60,6 +75,15 @@ const FESTIVIDADES_ANUALES = [
     day: '02',
     month: 'FEBRERO',
     title: 'Festividad de la Virgen de la Candelaria',
+    photo: '/imagenes/festividades/virgen-de-la-candelaria.jpg',
+    photoAlt: 'Altar de la Virgen de la Candelaria en la iglesia de San Juan Bautista de Puno',
+    credit: {
+      caption: 'Santuario de la Candelaria, Puno',
+      author: 'Miguel Angel Chong',
+      source: 'https://commons.wikimedia.org/wiki/File:Altar_Virgen_de_la_Candelaria_SJB%2C_Puno.jpg',
+      license: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0',
+    },
     desc: 'Fiesta de la Presentación del Señor y Purificación de Nuestra Señora. Los fieles acuden al templo portando cirios para su bendición y acompañan la procesión de la Mamacha Candelaria.',
     schedule: [
       {
@@ -85,7 +109,15 @@ const FESTIVIDADES_ANUALES = [
     day: 'MAR',
     month: 'ABRIL',
     title: 'Semana Santa en San Jerónimo',
-    photo: '/imagenes/imagenes galeria/img129.jpg',
+    photo: '/imagenes/festividades/semana-santa.jpg',
+    photoAlt: 'Procesión de Semana Santa en la plaza de Ayacucho',
+    credit: {
+      caption: 'Semana Santa en Ayacucho',
+      author: 'Grupotres21',
+      source: 'https://commons.wikimedia.org/wiki/File:Semana_Santa_en_Ayacucho_.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     desc: 'Días solemnes de recogimiento, Vía Crucis, Sermón de las Siete Palabras, procesión del Cristo de la Pasión y del Santo Sepulcro, culminando con la Vigilia Pascual de Resurrección.',
     schedule: [
       {
@@ -136,6 +168,14 @@ const FESTIVIDADES_ANUALES = [
     day: 'MAY',
     month: 'JUNIO',
     title: 'Santu Yaykuy (Ingreso de los Santos)',
+    photo: '/imagenes/festividades/santu-yaykuy.jpg',
+    photoAlt: 'Pintura de la entrada de la procesión del Corpus Christi en la catedral del Cusco',
+    credit: {
+      caption: 'Ingreso a la catedral del Cusco, pintura',
+      author: 'Basilio de Santa Cruz Pumacallao',
+      source: 'https://commons.wikimedia.org/wiki/File:Procesi%C3%B3n_del_Corpus_Cristi%2C_Cusco.jpg',
+      license: 'Dominio público',
+    },
     desc: 'Tradicional llegada y recibimiento de las imágenes sagradas de los santos patronos desde las distintas comunidades y capillas hacia el Templo Matriz de San Jerónimo, ocho días antes de la solemnidad de Corpus Christi, entre cánticos, música tradicional y profunda fe comunitaria.',
     schedule: [
       {
@@ -161,7 +201,14 @@ const FESTIVIDADES_ANUALES = [
     day: 'MES',
     month: 'JUNIO',
     title: 'Solemnidad de Corpus Christi',
-    photo: '/imagenes/imagenes galeria/img187.jpg',
+    photo: '/imagenes/festividades/corpus-christi.jpg',
+    photoAlt: 'Vista panorámica de la procesión del Corpus Christi en el Cusco',
+    credit: {
+      caption: 'Corpus Christi en el Cusco, pintura',
+      author: 'Anónimo',
+      source: 'https://commons.wikimedia.org/wiki/File:Procesi%C3%B3n_del_Corpus_Christi_en_el_Cuzco.jpg',
+      license: 'Dominio público',
+    },
     desc: 'Adoración y procesión solemne del Santísimo Sacramento alrededor de la Plaza de Armas sobre alfombras florales elaboradas por las instituciones, barrios y grupos parroquiales.',
     schedule: [
       {
@@ -187,6 +234,15 @@ const FESTIVIDADES_ANUALES = [
     day: 'OCTAVA',
     month: 'JUNIO',
     title: 'Santu Qarquy (Despedida y Retorno de los Santos)',
+    photo: '/imagenes/festividades/santu-qarquy.jpg',
+    photoAlt: 'Fieles llevan en andas a Santa Ana al salir de la catedral del Cusco',
+    credit: {
+      caption: 'Salida de Santa Ana, Cusco',
+      author: 'David Stanley',
+      source: 'https://commons.wikimedia.org/wiki/File:Statue_of_Santa_Ana_being_carried_from_the_Catedral_del_Cusco%2C_Peru%2C_for_the_Corpus_Christi_procession_-_24_July_2012.jpg',
+      license: 'CC BY 2.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+    },
     desc: 'Emotiva despedida y peregrinación de retorno de las imágenes de los santos patronos hacia sus respectivas comunidades y capillas de origen, celebrada ocho días después del Corpus Christi con altares, comparsas, cánticos en quechua y el acompañamiento devoto del pueblo jeronimiano.',
     schedule: [
       {
@@ -212,7 +268,15 @@ const FESTIVIDADES_ANUALES = [
     day: '16',
     month: 'JULIO',
     title: 'Festividad de la Virgen del Carmen',
-    photo: '/imagenes/imagenes galeria/img224.jpg',
+    photo: '/imagenes/festividades/virgen-del-carmen.jpg',
+    photoAlt: 'Procesión nocturna de la Virgen del Carmen en Paucartambo, Cusco',
+    credit: {
+      caption: 'Virgen del Carmen en Paucartambo',
+      author: 'JoaquinBoluarte',
+      source: 'https://commons.wikimedia.org/wiki/File:Virgen_del_Carmen_durante_la_festividad_de_Paucartambo.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     desc: 'Celebraciones eucarísticas, novenas y procesión mariana en comunión espiritual con el Convento de las Madres Carmelitas y la feligresía del valle.',
     schedule: [
       {
@@ -247,6 +311,7 @@ const FESTIVIDADES_ANUALES = [
     month: 'SEPT',
     title: 'Señor de la Exaltación',
     photo: '/imagenes/patrimonio/altar-crucificado.webp',
+    photoAlt: 'Señor de la Exaltación en el templo de San Jerónimo',
     desc: 'Cada 14 de septiembre, la comunidad de San Jerónimo celebra al Señor de la Exaltación. La festividad incluye vísperas, misa y procesión. Los horarios de cada año se confirmarán en el programa parroquial.',
     schedule: [],
   },
@@ -256,6 +321,7 @@ const FESTIVIDADES_ANUALES = [
     month: 'SEPT',
     title: 'Fiesta Patronal de San Jerónimo',
     photo: '/imagenes/imagenes arqui/WhatsApp Image 2025-09-05 at 12.06.19 PM (2).jpeg',
+    photoAlt: 'Imagen de San Jerónimo con las vestiduras rojas de la fiesta patronal',
     desc: 'Solemnidad central de nuestro santo patrono y Doctor de la Iglesia. Congrega a todo el pueblo con novenas, vísperas, misa central concelebrada y procesión por la Plaza de Armas.',
     schedule: [
       {
@@ -290,7 +356,15 @@ const FESTIVIDADES_ANUALES = [
     day: 'NOV',
     month: 'NOVIEMBRE',
     title: 'Solemnidad de Jesucristo, Rey del Universo (Cristo Rey)',
-    photo: '/imagenes/imagenes galeria/img248.jpg',
+    photo: '/imagenes/festividades/cristo-rey.jpg',
+    photoAlt: 'Cristo coronado en un vitral de la catedral de la Anunciación en Boston',
+    credit: {
+      caption: 'Vitral de Cristo Rey, Boston',
+      author: 'Boston',
+      source: 'https://commons.wikimedia.org/wiki/File:Melkite-Christ-the-King.jpg',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    },
     desc: 'Cierre solemne del Año Litúrgico proclamando la realeza de Nuestro Señor Jesucristo con adoración eucarística, comunión de todos los grupos parroquiales y procesión.',
     schedule: [
       {
@@ -316,7 +390,15 @@ const FESTIVIDADES_ANUALES = [
     day: '24–25',
     month: 'DIC',
     title: 'Natividad del Señor y Misa de Gallo',
-    photo: '/imagenes/imagenes galeria/JULIO-3.jpg',
+    photo: '/imagenes/festividades/inmaculada-y-navidad.jpg',
+    photoAlt: 'Figuras del Niño Jesús, María, José y los Reyes Magos en un nacimiento peruano',
+    credit: {
+      caption: 'Nacimiento peruano',
+      author: 'MiguelAlanCS',
+      source: 'https://commons.wikimedia.org/wiki/File:Nacimiento_peruano.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     desc: 'Tiempo de Adviento, celebración de la Inmaculada Concepción y la tradicional Misa de Gallo en la Nochebuena celebrando el nacimiento del Salvador.',
     schedule: [
       {
@@ -363,11 +445,27 @@ function FestividadesPage() {
                   </span>
                 </div>
 
-                <div className="w-full md:w-56 h-44 md:h-36 rounded-xl overflow-hidden border border-[#c5a059]/40 bg-slate-100 shrink-0">
-                  {fest.id === 'senor-de-la-exaltacion'
-                    ? <img src={fest.photo} alt="Imagen del Señor de la Exaltación en el templo de San Jerónimo" loading="lazy" className="w-full h-full object-cover block" />
-                    : <ImagePlaceholder className="h-full w-full" />}
-                </div>
+                <figure className="w-full md:w-56 shrink-0">
+                  <div className="h-44 md:h-36 rounded-xl overflow-hidden border border-[#c5a059]/40 bg-slate-100">
+                    {fest.photo
+                      ? <img src={fest.photo} alt={fest.photoAlt} loading="lazy" className="w-full h-full object-cover block" />
+                      : <ImagePlaceholder className="h-full w-full" />}
+                  </div>
+                  {fest.credit && (
+                    <figcaption className="mt-2 text-center text-xs leading-relaxed text-slate-600">
+                      <span className="block">{fest.credit.caption}</span>
+                      <a href={fest.credit.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#5e1224]">
+                        {fest.credit.author}
+                      </a>
+                      {' · '}
+                      {fest.credit.licenseUrl ? (
+                        <a href={fest.credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#5e1224]">
+                          {fest.credit.license}
+                        </a>
+                      ) : fest.credit.license}
+                    </figcaption>
+                  )}
+                </figure>
                 {/* Título y Descripción */}
                 <div className="flex-1 text-center md:text-left">
                   <h2

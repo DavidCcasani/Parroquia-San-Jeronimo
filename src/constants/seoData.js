@@ -90,7 +90,7 @@ export const SEO_ROUTES_DATA = {
     title: 'Comedor Parroquial — Parroquia San Jerónimo',
     description:
       'Obra social y servicio alimentario solidario de la Parroquia San Jerónimo para adultos mayores y familias vulnerables.',
-    image: `${SITE_URL}/imagenes/comedor/comedor-1.jpeg`,
+    image: `${SITE_URL}/imagenes/comedor/vista-lateral.jpeg`,
   },
   '/servicios/asilo': {
     title: 'Asilo de Ancianos — Parroquia San Jerónimo',

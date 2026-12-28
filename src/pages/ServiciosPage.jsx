@@ -1,12 +1,13 @@
+import { useRef, useState } from 'react'
 import PageShell from '../components/PageShell'
-import { contactos } from '../data/parroquia'
+import { contactos, direccion } from '../data/parroquia'
 import ImagePlaceholder from '../components/ImagePlaceholder'
 
 // Datos del Comedor Parroquial con fotografías de la parroquia.
 const COMEDOR_DATA = {
   badge: 'Caridad y Servicio Cristiano',
   title: 'Comedor Parroquial de San Jerónimo',
-  mainPhoto: '/imagenes/comedor/comedor-1.jpeg',
+  mainPhoto: '/imagenes/comedor/vista-lateral.jpeg',
   description:
     'Una obra de amor y solidaridad impulsada por nuestra parroquia para brindar alimentación diaria, acogida fraterna y compañía espiritual a los adultos mayores en situación vulnerable, niños y hermanos más necesitados de nuestra comunidad.',
   cards: [
@@ -33,9 +34,9 @@ const COMEDOR_DATA = {
     },
   ],
   gallery: [
-    '/imagenes/comedor/comedor-2.jpeg',
-    '/imagenes/comedor/comedor-3.jpeg',
-    '/imagenes/comedor/comedor-4.jpeg',
+    { src: '/imagenes/comedor/comedor-1.jpeg', alt: 'Mesas del comedor parroquial' },
+    { src: '/imagenes/comedor/vista-superior.jpeg', alt: 'Vista desde arriba de las mesas alrededor del patio del comedor' },
+    { src: '/imagenes/comedor/comedor-4.jpeg', alt: 'Área de atención del comedor parroquial' },
   ],
 }
 
@@ -45,7 +46,7 @@ const PREPARACION_PROGRAMAS = [
     id: 'primera-comunion',
     badge: 'Niños y Adolescentes',
     title: 'Catequesis de Primera Comunión',
-    photo: '/imagenes/imagenes galeria/img074.jpg',
+    photo: '/imagenes/preparacion/primera-comunion.jpeg',
     desc: 'Formación doctrinal, bíblica y vivencial para niños que se preparan a recibir por primera vez el Cuerpo y la Sangre de Nuestro Señor Jesucristo.',
     schedule: 'Sábados • 03:00 PM – 05:00 PM y participación en la Santa Misa dominical',
     place: 'Salones Parroquiales y Templo Matriz',
@@ -60,7 +61,7 @@ const PREPARACION_PROGRAMAS = [
     id: 'confirmacion',
     badge: 'Jóvenes y Adultos',
     title: 'Preparación para el Sacramento de la Confirmación',
-    photo: '/imagenes/imagenes galeria/39.jpg',
+    photo: '/imagenes/preparacion/confirmacion.jpeg',
     desc: 'Camino de madurez en la fe para jóvenes y adultos que desean recibir la plenitud de los dones del Espíritu Santo y fortalecer su compromiso cristiano.',
     schedule: 'Sábados • 04:00 PM – 06:30 PM (Incluye jornadas y retiro espiritual)',
     place: 'Salón Parroquial de San Jerónimo',
@@ -75,7 +76,6 @@ const PREPARACION_PROGRAMAS = [
     id: 'charlas-pre-bautismales',
     badge: 'Padres y Padrinos',
     title: 'Charlas Pre-Bautismales',
-    photo: '/imagenes/imagenes galeria/54.jpg',
     desc: 'Encuentros catequéticos obligatorios dirigidos a los padres de familia y padrinos sobre la misión de educar cristianamente al nuevo miembro de la Iglesia.',
     schedule: 'Lunes y Miércoles (05:00 PM) o Domingos (07:00 AM en Convento Carmelitas)',
     place: 'Salón Parroquial / Convento Carmelitas',
@@ -89,7 +89,7 @@ const PREPARACION_PROGRAMAS = [
     id: 'charlas-pre-matrimoniales',
     badge: 'Novios y Padrinos',
     title: 'Charlas Pre-Matrimoniales',
-    photo: '/imagenes/imagenes galeria/52.jpg',
+    photo: '/imagenes/preparacion/charlas-prematrimoniales.jpeg',
     desc: 'Acompañamiento pastoral y preparación espiritual para las parejas de novios y sus padrinos antes de celebrar el Sacramento del Matrimonio.',
     schedule: 'Martes y Jueves • 06:00 PM',
     place: 'Salón Parroquial',
@@ -103,7 +103,6 @@ const PREPARACION_PROGRAMAS = [
     id: 'pastoral-vocacional',
     badge: 'Discernimiento y Llamado',
     title: 'Pastoral Vocacional',
-    photo: '/imagenes/imagenes galeria/img070.jpg',
     desc: 'Espacio de oración, acompañamiento espiritual y discernimiento para jóvenes que sienten el llamado de Dios a la vida sacerdotal, religiosa o misionera al servicio de la Iglesia.',
     schedule: 'Encuentros mensuales, jornadas vocacionales y dirección espiritual (Previa coordinación)',
     place: 'Despacho y Salón Parroquial de San Jerónimo',
@@ -115,22 +114,69 @@ const PREPARACION_PROGRAMAS = [
   },
 ]
 
-function ServiciosPage({ activeServicio = 'comedor' }) {
-  if (activeServicio === 'asilo') {
+const fotosAsilo = [
+  { src: '/imagenes/asilo/conversacion.jpg', alt: 'Dos mujeres conversan sentadas en el asilo' },
+  { src: '/imagenes/asilo/patio.jpg', alt: 'Una hermana junto a dos adultos mayores en el patio del hogar' },
+  { src: '/imagenes/asilo/cumpleanos.jpg', alt: 'Celebración de cumpleaños en el asilo' },
+]
+
+function AsiloPage() {
+  const visor = useRef(null)
+  const [foto, setFoto] = useState(null)
+
+  function mostrarFoto(imagen, className = '') {
     return (
-      <PageShell title="Asilo de Ancianos">
-        <article className="mx-auto max-w-2xl rounded-xl border-l-4 border-[#c5a059] bg-[#faf6ed] p-6 sm:p-10">
-          <h2 className="font-serif text-2xl text-[#5e1224]">Consultas sobre el asilo</h2>
-          <p className="mt-4 leading-relaxed">Para solicitar información sobre el Asilo de Ancianos de San Jerónimo, acércate al despacho parroquial en la Plaza de Armas de San Jerónimo, Andahuaylas.</p>
-          {contactos.map(contacto => (
-            <a key={contacto.whatsapp} className="mt-4 inline-flex rounded-lg bg-[#5e1224] px-4 py-3 text-white" href={'https://wa.me/' + contacto.whatsapp}>
-              Consultar al despacho por WhatsApp
-            </a>
-          ))}
-        </article>
-      </PageShell>
+      <button
+        type="button"
+        aria-label={`Ampliar foto: ${imagen.alt}`}
+        onClick={() => {
+          setFoto(imagen)
+          visor.current.showModal()
+        }}
+        className={`group block aspect-3/4 w-full cursor-zoom-in overflow-hidden rounded-2xl shadow-sm ${className}`}
+      >
+        <img src={imagen.src} alt={imagen.alt} className="size-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105" />
+      </button>
     )
   }
+
+  return (
+    <main className="flex-1 bg-white text-slate-800">
+      <article className="mx-auto grid max-w-6xl items-center gap-6 px-6 py-12 sm:px-10 lg:grid-cols-2 lg:gap-x-16 lg:py-16">
+        <div className="text-center lg:self-end lg:text-left">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#c5a059]">Parroquia de San Jerónimo</span>
+          <h1 className="mt-3 text-3xl font-bold text-[#5e1224] sm:text-4xl lg:text-5xl">Asilo de Ancianos</h1>
+          <div className="mx-auto my-6 h-0.5 w-12 bg-[#c5a059] lg:mx-0" />
+          <p className="leading-relaxed">Para conocer más sobre el asilo, escríbenos o visita el despacho parroquial en la {direccion}.</p>
+          {contactos.map(contacto => (
+            <a key={contacto.whatsapp} className="mt-6 inline-flex rounded-lg bg-[#5e1224] px-5 py-3 text-sm font-semibold text-white hover:bg-[#480d1b]" href={'https://wa.me/' + contacto.whatsapp}>
+              Consultar por WhatsApp
+            </a>
+          ))}
+        </div>
+        {mostrarFoto(fotosAsilo[0], 'mx-auto max-w-md lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none')}
+        <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-4 lg:mx-0 lg:max-w-64 lg:self-start">
+          {mostrarFoto(fotosAsilo[1])}
+          {mostrarFoto(fotosAsilo[2])}
+        </div>
+      </article>
+      <dialog
+        ref={visor}
+        aria-label="Foto ampliada del asilo"
+        className="m-auto rounded-xl bg-transparent backdrop:bg-black/85"
+        onClick={event => {
+          if (event.target === event.currentTarget) visor.current.close()
+        }}
+      >
+        {foto && <img src={foto.src} alt={foto.alt} className="max-h-[88dvh] max-w-[92vw] object-contain" />}
+        <button type="button" aria-label="Cerrar foto" onClick={() => visor.current.close()} className="absolute top-2 right-2 size-10 cursor-pointer rounded-full bg-black/70 text-white">✕</button>
+      </dialog>
+    </main>
+  )
+}
+
+function ServiciosPage({ activeServicio = 'comedor' }) {
+  if (activeServicio === 'asilo') return <AsiloPage />
 
   const isPreparacion = activeServicio === 'preparacion'
 
@@ -153,7 +199,9 @@ function ServiciosPage({ activeServicio = 'comedor' }) {
               >
                 {/* Fotografía del programa */}
                 <div className="relative h-48 sm:h-full w-full overflow-hidden bg-slate-100 border-b border-[#c5a059]/30">
-                  <ImagePlaceholder className="h-full w-full min-h-48" />
+                  {prog.photo ? (
+                    <img src={prog.photo} alt={prog.title} loading="lazy" className="absolute inset-0 size-full object-cover" />
+                  ) : <ImagePlaceholder className="h-full w-full min-h-48" />}
                   <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#5e1224] text-[#c5a059] border border-[#c5a059] text-[10px] font-bold uppercase tracking-wider shadow">
                     {prog.badge}
                   </span>
@@ -306,16 +354,16 @@ function ServiciosPage({ activeServicio = 'comedor' }) {
             ))}
           </div>
 
-          {/* Galería de Fotos de Referencia del Comedor */}
+          {/* Galería del comedor */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {COMEDOR_DATA.gallery.map((src) => (
+            {COMEDOR_DATA.gallery.map(({ src, alt }) => (
               <div
                 key={src}
-                className="group h-52 rounded-2xl overflow-hidden border-2 border-[#c5a059]/40 bg-slate-100 shadow-xs hover:border-[#5e1224] hover:shadow-md transition-all"
+                className="group aspect-3/4 rounded-2xl overflow-hidden border-2 border-[#c5a059]/40 bg-slate-100 shadow-xs hover:border-[#5e1224] hover:shadow-md transition-all"
               >
                 <img
                   src={src}
-                  alt="Comedor Parroquial"
+                  alt={alt}
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 block"
                 />

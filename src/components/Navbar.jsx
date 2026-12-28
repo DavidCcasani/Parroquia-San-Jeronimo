@@ -8,11 +8,27 @@ import {
   COMUNIDAD_SUBROUTES,
 } from '../constants/routes'
 
-function ResourceLink({ resource, className, onClick }) {
+function isCurrentPath(current, path) {
+  return current === path || current.startsWith(`${path}/`)
+}
+
+function ResourceLink({ resource, className, onClick, onNavigate, currentPath }) {
+  if (resource.path) {
+    return (
+      <a href={resource.path} className={className}
+        aria-current={isCurrentPath(currentPath, resource.path) ? 'page' : undefined}
+        onClick={(event) => {
+          onClick()
+          onNavigate(event, resource.path)
+        }}>
+        {resource.label}
+      </a>
+    )
+  }
   return (
     <a href={resource.href} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick}>
       {resource.label} <span aria-hidden="true">↗</span>
-      <span className="sr-only"> (Google Drive, se abre en otra pestaña)</span>
+      <span className="sr-only"> (se abre en otra pestaña)</span>
     </a>
   )
 }
@@ -114,15 +130,11 @@ function Navbar({
           <summary className="cursor-pointer rounded-lg bg-[#5e1224] px-4 py-3 text-sm font-semibold text-white">Menú</summary>
           <div className="absolute inset-x-0 top-full max-h-[65dvh] overflow-y-auto border-b border-[#c5a059] bg-white px-5 py-2 text-slate-900 shadow-lg">
             {NAV_ROUTES.map(({path, label}) => {
-              const link = (route) => route.href ? (
-                <ResourceLink key={route.href} resource={route} className="block py-3 text-sm"
-                  onClick={() => { mobileMenu.current.open = false }} />
-              ) : (
-                <a key={route.path} href={route.path} aria-current={lowerPath === route.path ? 'page' : undefined}
+              const link = (route) => (
+                <ResourceLink key={route.path ?? route.href} resource={route}
+                  currentPath={lowerPath} onNavigate={onNavigate}
                   className="block py-3 text-sm aria-[current=page]:font-bold"
-                  onClick={(event) => { mobileMenu.current.open = false; onNavigate(event, route.path) }}>
-                  {route.label}
-                </a>
+                  onClick={() => { mobileMenu.current.open = false }} />
               )
               return mobileGroups[path] ? (
                 <details key={path} className="border-b border-slate-100">
@@ -136,8 +148,10 @@ function Navbar({
         <ul className="hidden lg:flex items-center gap-4 lg:gap-5 xl:gap-7 text-xs lg:text-sm font-semibold uppercase tracking-wider text-[#c5a059] flex-wrap justify-end">
           {NAV_ROUTES.map((route) => {
             const isActiveRoute =
-              lowerPath === route.path ||
-              lowerPath.startsWith(`${route.path}/`)
+              isCurrentPath(lowerPath, route.path) ||
+              (route.path === '/recursos' && RECURSOS_LINKS.some(
+                (item) => item.path && isCurrentPath(lowerPath, item.path)
+              ))
 
             if (route.path === '/historia') {
               return (
@@ -259,8 +273,10 @@ function Navbar({
                     <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-64 bg-white rounded-xl shadow-2xl border-2 border-[#c5a059] py-2 z-50 text-slate-800 animate-in fade-in zoom-in-95 duration-150">
                       {RECURSOS_LINKS.map((resource) => (
                         <ResourceLink
-                          key={resource.href}
+                          key={resource.path ?? resource.href}
                           resource={resource}
+                          currentPath={lowerPath}
+                          onNavigate={onNavigate}
                           onClick={() => setRecursosOpen(false)}
                           className="block px-5 py-3 text-xs font-semibold uppercase tracking-wider hover:bg-[#5e1224]/10 hover:text-[#5e1224]"
                         />
