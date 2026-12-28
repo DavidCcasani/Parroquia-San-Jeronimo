@@ -32,22 +32,32 @@ function DailyNewsSection() {
 
   useEffect(() => {
     const controller = new AbortController()
-    fetch('/api/facebook-latest', { signal: controller.signal })
-      .then((response) => response.ok ? response.json() : null)
-      .then((data) => {
-        if (data?.post) setFacebook(data.post)
-      })
-      .catch(() => {})
-    return () => controller.abort()
+    let timer
+    async function refresh() {
+      try {
+        const response = await fetch('/api/facebook-latest', { signal: controller.signal })
+        const data = response.ok ? await response.json() : null
+        if (!controller.signal.aborted) setFacebook(data?.post ?? null)
+      } catch {
+        if (!controller.signal.aborted) setFacebook(null)
+      } finally {
+        if (!controller.signal.aborted) timer = setTimeout(refresh, 300_000)
+      }
+    }
+    refresh()
+    return () => {
+      controller.abort()
+      clearTimeout(timer)
+    }
   }, [])
 
   return (
-    <section id="publicaciones" className="w-full bg-gradient-to-b from-[#520d1f] via-[#5e1224] to-[#420815] px-6 py-20 text-white sm:px-10" aria-label="Noticias de ACI Prensa y Vatican News">
+    <section id="publicaciones" className="w-full bg-gradient-to-b from-[#520d1f] via-[#5e1224] to-[#420815] px-6 py-20 text-white sm:px-10" aria-label="Noticias católicas y actualidad">
       <div className="mx-auto max-w-5xl">
       <div className="mb-8 text-center">
         <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#c5a059]">Actualidad de la Iglesia</span>
         <h2 className="mt-2 font-serif text-2xl font-bold text-white sm:text-3xl">Noticias católicas</h2>
-        <p className="mt-3 text-sm text-white/80">Una noticia diaria de ACI Prensa y otra de Vatican News.</p>
+        <p className="mt-3 text-sm text-white/80">{facebook ? 'Noticias de ACI Prensa y Vatican News junto a la última publicación de Facebook.' : 'Una noticia diaria de ACI Prensa y otra de Vatican News.'}</p>
         <p className="mt-3 text-sm text-white/70">Consulta el artículo completo en el sitio de cada medio.</p>
       </div>
 
@@ -92,13 +102,13 @@ function DailyNewsSection() {
           <article className="flex min-h-48 flex-col rounded-2xl border border-[#c5a059]/35 bg-[#fffdfa] p-6 text-slate-800 shadow-lg sm:p-7">
             <div className="mb-5 flex items-center gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#5e1224] text-xs font-bold text-[#c5a059]">FB</span>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#5e1224]">Facebook parroquial</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#5e1224]">{facebook.preview ? 'Facebook · Prueba' : 'Facebook parroquial'}</span>
             </div>
             {facebook.image && (
-              <img src={facebook.image} alt="Imagen de la última publicación de Facebook" loading="lazy" decoding="async" className="mb-5 aspect-[16/9] w-full rounded-xl bg-slate-100 object-cover" />
+              <img key={facebook.image} src={facebook.image} onError={event => { event.currentTarget.hidden = true }} alt="Imagen de la última publicación de Facebook" loading="lazy" decoding="async" className="mb-5 aspect-[16/9] w-full rounded-xl bg-slate-100 object-cover" />
             )}
-            <h4 className="line-clamp-5 whitespace-pre-line font-serif text-lg font-bold leading-snug text-slate-900">
-              {facebook.message || 'Última publicación de la parroquia'}
+            <h4 className="line-clamp-5 whitespace-pre-line wrap-anywhere font-serif text-lg font-bold leading-snug text-slate-900">
+              {facebook.message || 'Última publicación en Facebook'}
             </h4>
             <p className="mt-3 text-xs text-slate-500">Publicado el {publicationDate(facebook.publishedAt)}</p>
             <a className="mt-auto pt-5 text-sm font-bold text-[#5e1224] hover:underline" href={facebook.url} target="_blank" rel="noopener noreferrer">
